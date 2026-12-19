@@ -1,749 +1,687 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Momentos en el Parque</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 55%, #020617 100%);
-            min-height: 100vh;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Momentos en el Parque</title>
+<meta name="claude:search" content="Escena romántica animada en SVG de una pareja en un parque, con un efecto de sonido para cada acción: beso, abrazo, selfie, baile, tulipanes, susurros, cosquillas, carta, brindis y más. Los personajes conversan con globos de texto. Incluye un paseo en moto por la carretera, helado, paraguas con lluvia o nieve, picnic, banca, propuesta con fuegos artificiales y una carta final editable. Botón para silenciar los sonidos. Tocar la escena lanza corazones.">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff1f5;--bg2:#fbcfe8;--card:rgba(255,255,255,.78);--txt:#831843;--btn:rgba(255,255,255,.85);--bd:rgba(236,72,153,.25);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2e1065;--bg2:#0f172a;--card:rgba(15,23,42,.72);--txt:#fce7f3;--btn:rgba(255,255,255,.08);--bd:rgba(255,255,255,.15)}}
+:root[data-theme="dark"]{--bg1:#2e1065;--bg2:#0f172a;--card:rgba(15,23,42,.72);--txt:#fce7f3;--btn:rgba(255,255,255,.08);--bd:rgba(255,255,255,.15)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:14px;font-family:'Quicksand',system-ui,sans-serif;color:var(--txt);background:radial-gradient(circle at 20% 0,var(--bg1),var(--bg2))}
+main{width:100%;max-width:700px;background:var(--card);border:1px solid var(--bd);border-radius:30px;overflow:hidden;overflow:clip;box-shadow:0 30px 70px -25px rgba(190,24,93,.5);backdrop-filter:blur(16px)}
+h1{font-family:'Pacifico',cursive;font-weight:400;font-size:1.6rem;text-align:center;margin:16px 12px 2px}
+#msg{text-align:center;padding:4px 18px 12px;font-weight:700;min-height:2.4em}
+#stage{position:relative;cursor:pointer;margin:0 12px;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
+svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+h2{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin:14px 16px 6px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px}
+button{font:inherit;font-weight:700;font-size:.88rem;color:var(--txt);background:var(--btn);border:1px solid var(--bd);border-radius:999px;padding:9px 14px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:active{transform:scale(.93)}
+button.on{background:linear-gradient(135deg,#ec4899,#f43f5e);color:#fff;border-color:transparent;box-shadow:0 8px 20px -6px rgba(244,63,94,.65)}
+.foot{display:flex;justify-content:space-between;padding:14px 18px 16px;font-size:.8rem;opacity:.85}
 
-        #scene-svg {
-            user-select: none;
-            -webkit-user-select: none;
-        }
+svg{--s1:#bae6fd;--s2:#e0f2fe;--s3:#fef9c3;--tint:#0000;--to:0;--sx:95px;--sy:70px}
+svg.t-sunset{--s1:#7c3aed;--s2:#fb7185;--s3:#fdba74;--tint:#f97316;--to:.12;--sx:300px;--sy:215px}
+svg.t-night{--s1:#0b1026;--s2:#1e1b4b;--s3:#4c1d95;--tint:#1e3a8a;--to:.38;--sx:520px;--sy:60px}
+.sk{transition:stop-color 1.2s}
+#sun{transition:transform 1.4s ease;transform:translate(var(--sx),var(--sy))}
+#tint{fill:var(--tint);opacity:var(--to);transition:opacity 1.2s}
+#stars,#flies,#moon{opacity:0;transition:opacity 1.2s}
+.t-night #stars,.t-night #moon,.t-night #flies,.t-sunset #flies{opacity:1}
+.t-night #sun{opacity:0}#sun{transition:transform 1.4s,opacity 1s}
+.star{animation:tw 2.6s ease-in-out infinite}@keyframes tw{50%{opacity:.2}}
+.fly{animation:fl 6s ease-in-out infinite;fill:#fde047;filter:drop-shadow(0 0 4px #fde047)}
+@keyframes fl{0%,100%{transform:translate(0,0);opacity:.2}30%{opacity:1}50%{transform:translate(18px,-22px)}80%{transform:translate(-10px,-10px);opacity:.9}}
+.petal{animation:pf linear infinite;opacity:0}
+@keyframes pf{0%{transform:translate(0,-20px) rotate(0);opacity:0}15%,85%{opacity:.85}100%{transform:translate(70px,340px) rotate(340deg);opacity:0}}
+#cl{animation:cd 40s linear infinite alternate}@keyframes cd{to{transform:translateX(60px)}}
+.shoot{opacity:0}.wish .shoot{animation:sh1 1.6s ease-out}
+@keyframes sh1{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-260px,150px);opacity:0}}
 
-        /* Transiciones suaves para todas las partes móviles del SVG */
-        .anim-part {
-            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
-            transform-box: fill-box;
-        }
+.p{transition:transform .65s cubic-bezier(.34,1.56,.64,1);transform-box:fill-box}
+#girl-head,#boy-head{transform-origin:50% 85%}
+#girl-arm-r,#boy-arm-r{transform-origin:15% 15%}#girl-arm-l,#boy-arm-l{transform-origin:85% 15%}
+.eo,.eh,.es,.mS,.mL,.mY,.mK{opacity:0;transition:opacity .2s}
+.eyes-open .eo,.eyes-happy .eh,.eyes-shy .es,.gm-smile .g.mS,.gm-laugh .g.mL,.gm-shy .g.mY,.bm-smile .b.mS,.bm-laugh .b.mL,.bm-shy .b.mY,.bm-kiss .b.mK{opacity:1}
+.blush{opacity:.3;transition:opacity .4s}
+@keyframes br{50%{transform:translateY(-2.5px) scaleY(1.015)}}
+@keyframes bl{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.eo{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}
+.state-idle .torso.g{animation:br 3.8s ease-in-out infinite}.state-idle .torso.b{animation:br 4.2s ease-in-out infinite .5s}
+.state-cheek #girl-group{transform:translateX(16px)}.state-cheek #boy-group{transform:translateX(-34px)}
+.state-cheek #boy-head{transform:rotate(-20deg) translate(-22px,8px)}.state-cheek #girl-head{transform:rotate(7deg) translate(6px,2px)}
+.state-cheek #boy-arm-l{transform:rotate(40deg)}.state-cheek .blush.g{opacity:1}
+.state-kiss #girl-group{transform:translateX(22px)}.state-kiss #boy-group{transform:translateX(-28px)}
+.state-kiss #girl-head{transform:rotate(8deg) translate(4px,2px)}.state-kiss #boy-head{transform:rotate(-22deg) translate(-16px,6px)}
+.state-kiss #boy-arm-l{transform:rotate(35deg)}.state-kiss .blush{opacity:.9}
+.state-hug #girl-group{transform:translateX(36px)}.state-hug #boy-group{transform:translateX(-36px)}
+.state-hug #girl-head{transform:rotate(12deg) translate(6px,4px)}.state-hug #boy-head{transform:rotate(-12deg) translate(-6px,4px)}
+.state-hug #girl-arm-r{transform:rotate(-58deg) translate(12px,-8px)}.state-hug #boy-arm-l{transform:rotate(58deg) translate(-12px,-8px)}
+.state-hug .blush{opacity:.7}
+@keyframes sq{50%{transform:scale(1.025)}}.state-hug #pair{animation:sq 2.2s ease-in-out infinite;transform-origin:300px 300px}
+.state-hold #girl-group{transform:translateX(18px)}.state-hold #boy-group{transform:translateX(-18px)}
+.state-hold #girl-arm-r{transform:rotate(-28deg)}.state-hold #boy-arm-l{transform:rotate(28deg)}
+.state-hold #hands{opacity:1}.state-hold .blush{opacity:.55}
+@keyframes sk2{25%{transform:translateX(-1.5px)}75%{transform:translateX(1.5px)}}
+.state-blush #girl-head{transform:rotate(-9deg) translate(-2px,3px)}.state-blush #boy-head{transform:rotate(9deg) translate(2px,3px)}
+.state-blush .blush{opacity:1}.state-blush .torso{animation:sk2 .45s ease-in-out infinite}
+@keyframes lb{50%{transform:translateY(-7px)}}
+.state-laugh #girl-group{animation:lb .32s ease-in-out infinite}.state-laugh #boy-group{animation:lb .32s ease-in-out infinite .14s}
+.state-laugh #girl-arm-l,.state-laugh #boy-arm-l{transform:rotate(35deg)}.state-laugh #girl-arm-r,.state-laugh #boy-arm-r{transform:rotate(-35deg)}
+@keyframes ja{0%,100%{transform:translateY(0) scaleY(.96)}15%{transform:translateY(4px) scaleY(.92)}50%{transform:translateY(-58px) scaleY(1.04)}85%{transform:translateY(3px) scaleY(.94)}}
+.state-jump #girl-group{animation:ja .95s cubic-bezier(.28,.84,.42,1) infinite}.state-jump #boy-group{animation:ja .95s cubic-bezier(.28,.84,.42,1) infinite .08s}
+.state-jump #girl-arm-l,.state-jump #boy-arm-l{transform:rotate(145deg)}.state-jump #girl-arm-r,.state-jump #boy-arm-r{transform:rotate(-145deg)}
+.state-flower #girl-group{transform:translateX(10px)}.state-flower #boy-group{transform:translateX(-18px)}
+.state-flower #boy-arm-l{transform:rotate(78deg)}.state-flower .fl{opacity:1}.state-flower #boy-head{transform:rotate(-6deg)}
+.state-flower #girl-head{transform:rotate(-8deg) translateY(2px)}.state-flower .blush{opacity:1}
+.state-selfie #girl-group{transform:translateX(30px)}.state-selfie #boy-group{transform:translateX(-30px)}
+.state-selfie #girl-head{transform:rotate(10deg) translate(6px,3px)}.state-selfie #boy-head{transform:rotate(-14deg) translate(-12px,4px)}
+.state-selfie #girl-arm-r{transform:rotate(-150deg)}.state-selfie .cam{opacity:1}.state-selfie .blush{opacity:.8}
+.pk-g #girl-head{transform:rotate(-12deg) translateY(-4px)}.pk-g .blush.g{opacity:1}
+.pk-b #boy-head{transform:rotate(10deg) translateY(-4px)}.pk-b .blush.b{opacity:1}
+.fl,.cam,#hands{opacity:0;transition:opacity .3s}
+#flash{fill:#fff;opacity:0;pointer-events:none}.snap #flash{animation:fs .7s ease-out}@keyframes fs{0%{opacity:.95}100%{opacity:0}}
+#big{opacity:0;transform-origin:300px 90px;pointer-events:none}.bigon #big{animation:bg 2.4s ease-out}
+@keyframes bg{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1.15)}45%{transform:scale(.95)}60%{transform:scale(1.1)}85%{opacity:1}100%{opacity:0;transform:scale(1.2)}}
+.hp{pointer-events:none;animation:up 2s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes up{0%{transform:translateY(0) scale(.3);opacity:0}15%{opacity:1}100%{transform:translateY(-120px) scale(.8) rotate(var(--r,10deg));opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
-        .anim-fast {
-            transition: transform 0.3s ease, opacity 0.3s ease;
-            transform-box: fill-box;
-        }
+/* v3 */
+body{background:radial-gradient(circle at 15% 0,var(--bg1),var(--bg2) 70%) fixed}
+main{max-width:740px}
+h1{background:linear-gradient(90deg,#ec4899,#f43f5e,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.9rem}
+#msg{margin:4px auto 12px;width:max-content;max-width:92%;padding:6px 16px;border-radius:999px;background:var(--btn);border:1px solid var(--bd);font-size:.88rem;min-height:0}
+#stage{box-shadow:0 14px 36px -14px rgba(190,24,93,.55),0 0 0 4px rgba(255,255,255,.55)}
+h2{margin:18px 18px 8px;font-size:.75rem}
+.bar{padding:0 16px}
+button{padding:9px 13px}
+@media (hover:hover){button:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px rgba(236,72,153,.55)}}
+.bub{position:absolute;top:3%;max-width:46%;padding:7px 11px;background:#fff;color:#831843;border-radius:16px;font-weight:700;font-size:clamp(.66rem,2.4vw,.86rem);line-height:1.25;box-shadow:0 6px 18px -6px rgba(0,0,0,.35);opacity:0;transform:translateY(8px) scale(.9);transition:opacity .35s,transform .35s cubic-bezier(.34,1.56,.64,1);pointer-events:none;z-index:2}
+.bub.show{opacity:1;transform:none}
+.bub.g{left:3%}.bub.b{right:3%}
+.bub::after{content:"";position:absolute;bottom:-6px;width:13px;height:13px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.bub.g::after{right:22px}.bub.b::after{left:22px}
+#ag stop{transition:stop-color .6s}
+#aura{opacity:0;transition:opacity .6s;transform-origin:300px 215px;pointer-events:none}
+svg:not(.state-idle) #aura{opacity:.55;animation:ap 2.4s ease-in-out infinite}
+@keyframes ap{50%{transform:scale(1.08);opacity:.8}}
+.state-kiss{--ac:#f43f5e}.state-cheek{--ac:#f9a8d4}.state-hug{--ac:#fb7185}.state-hold{--ac:#facc15}.state-flower{--ac:#f472b6}.state-selfie{--ac:#7dd3fc}.state-dance{--ac:#c084fc}.state-blush{--ac:#fda4af}.state-laugh{--ac:#fde047}.state-jump{--ac:#86efac}.state-whisper{--ac:#a78bfa}.state-tickle{--ac:#fdba74}.state-heartpose{--ac:#fb7185}
+@keyframes dg{0%,100%{transform:translateX(18px) rotate(-4deg)}50%{transform:translateX(26px) rotate(4deg)}}
+@keyframes db{0%,100%{transform:translateX(-18px) rotate(4deg)}50%{transform:translateX(-26px) rotate(-4deg)}}
+.state-dance #girl-group{animation:dg 1s ease-in-out infinite;transform-origin:50% 100%}
+.state-dance #boy-group{animation:db 1s ease-in-out infinite;transform-origin:50% 100%}
+.state-dance #girl-arm-l,.state-dance #boy-arm-l{transform:rotate(100deg)}
+.state-dance #girl-arm-r,.state-dance #boy-arm-r{transform:rotate(-100deg)}
+.state-dance #girl-head{transform:rotate(8deg)}.state-dance #boy-head{transform:rotate(-8deg)}.state-dance .blush{opacity:.6}
+.state-whisper #girl-group{transform:translateX(12px)}.state-whisper #boy-group{transform:translateX(-26px)}
+.state-whisper #boy-head{transform:rotate(-16deg) translate(-14px,4px)}.state-whisper #girl-head{transform:rotate(7deg)}
+.state-whisper #boy-arm-l{transform:rotate(30deg)}.state-whisper .blush.g{opacity:1}
+@keyframes wg{25%{transform:translateX(-3px) rotate(-2deg)}75%{transform:translateX(3px) rotate(2deg)}}
+.state-tickle #girl-group{transform:translateX(14px)}.state-tickle #boy-group{transform:translateX(-14px)}
+.state-tickle #boy-arm-l{transform:rotate(55deg)}.state-tickle .torso{animation:wg .18s linear infinite}.state-tickle .blush{opacity:.7}
+.state-heartpose #girl-group{transform:translateX(34px)}.state-heartpose #boy-group{transform:translateX(-34px)}
+.state-heartpose #girl-arm-r{transform:rotate(-168deg)}.state-heartpose #boy-arm-l{transform:rotate(168deg)}
+.state-heartpose #girl-head{transform:rotate(6deg)}.state-heartpose #boy-head{transform:rotate(-6deg)}.state-heartpose .blush{opacity:.7}
+#hp2{opacity:0;transition:opacity .3s;transform-origin:300px 140px;pointer-events:none}
+.state-heartpose #hp2{opacity:1;animation:hb 1s ease-in-out infinite}
+@keyframes hb{50%{transform:scale(1.12)}}
+.hp{animation:up 2s ease-out forwards}
+@keyframes up{0%{transform:translateY(0) scale(calc(var(--s,1)*.3));opacity:0}15%{opacity:1}100%{transform:translateY(-120px) scale(calc(var(--s,1)*.8)) rotate(var(--r,10deg));opacity:0}}
+.pt{pointer-events:none;animation:pt var(--d,2.2s) ease-out forwards;transform-box:fill-box;transform-origin:center;font-weight:700}
+@keyframes pt{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r));opacity:0}}
+.grow{animation:gr 1.2s cubic-bezier(.34,1.56,.64,1) both;transform-origin:0 0}
+@keyframes gr{from{transform:scale(0)}to{transform:scale(1)}}
+.bf{font-size:16px;animation:bfly 16s ease-in-out infinite}
+@keyframes bfly{0%,100%{transform:translate(40px,250px)}25%{transform:translate(170px,195px)}50%{transform:translate(300px,255px)}75%{transform:translate(440px,200px)}}
 
-        /* Puntos de pivote específicos */
-        #girl-group, #boy-group { transform-origin: bottom center; }
-        #girl-head { transform-origin: 50% 85%; }
-        #boy-head { transform-origin: 50% 85%; }
-        #girl-arm-right { transform-origin: 15% 15%; }
-        #girl-arm-left { transform-origin: 85% 15%; }
-        #boy-arm-left { transform-origin: 85% 15%; }
-        #boy-arm-right { transform-origin: 15% 15%; }
-        #girl-shadow, #boy-shadow { transform-origin: center center; }
+/* v4 acciones nuevas */
+.state-wave{--ac:#fde68a}.state-bow{--ac:#c4b5fd}.state-cuddle{--ac:#fbcfe8}.state-gift{--ac:#fda4af}.state-letter{--ac:#f9a8d4}.state-chase{--ac:#fdba74}.state-twirl{--ac:#d8b4fe}.state-stargaze{--ac:#93c5fd}.state-cheers{--ac:#fcd34d}.state-pet{--ac:#fda4af}
+.gf,.lt,.gl{opacity:0;transition:opacity .3s}
+.state-gift .gf,.state-letter .lt,.state-cheers .gl{opacity:1}
+@keyframes wv{0%,100%{transform:rotate(150deg)}50%{transform:rotate(122deg)}}
+@keyframes wvr{0%,100%{transform:rotate(-150deg)}50%{transform:rotate(-122deg)}}
+.state-wave #girl-arm-l{animation:wv .6s ease-in-out infinite}.state-wave #boy-arm-r{animation:wvr .6s ease-in-out infinite}
+.state-wave #girl-head{transform:rotate(-5deg)}.state-wave #boy-head{transform:rotate(5deg)}
+.state-bow #girl-group{transform:translateX(10px)}.state-bow #boy-group{transform:translateX(-14px)}
+.state-bow #boy-head{transform:rotate(-24deg) translate(-8px,16px)}.state-bow #boy-arm-l{transform:rotate(70deg)}
+.state-bow #girl-arm-r{transform:rotate(-45deg)}.state-bow #girl-head{transform:rotate(-6deg)}.state-bow .blush.g{opacity:1}
+.state-cuddle #girl-group{transform:translateX(30px)}.state-cuddle #boy-group{transform:translateX(-30px)}
+.state-cuddle #girl-head{transform:rotate(16deg) translate(12px,8px)}.state-cuddle #boy-head{transform:rotate(-16deg) translate(-12px,8px)}
+.state-cuddle #girl-arm-r{transform:rotate(-40deg)}.state-cuddle #boy-arm-l{transform:rotate(40deg)}.state-cuddle .blush{opacity:.7}.state-cuddle .torso{animation:br 3s ease-in-out infinite}
+.state-gift #girl-group,.state-letter #girl-group{transform:translateX(10px)}
+.state-gift #boy-group,.state-letter #boy-group{transform:translateX(-18px)}
+.state-gift #boy-arm-l,.state-letter #boy-arm-l{transform:rotate(78deg)}
+.state-gift #girl-head,.state-letter #girl-head{transform:rotate(-6deg) translateY(2px)}
+.state-gift .blush,.state-letter .blush{opacity:1}
+.state-gift #girl-arm-l{transform:rotate(40deg)}.state-gift #girl-arm-r{transform:rotate(-40deg)}
+.state-gift .torso.g{animation:lb .5s ease-in-out infinite}
+@keyframes cg{to{transform:translateX(-150px)}}
+@keyframes cb{to{transform:translateX(-175px)}}
+.state-chase #girl-group{animation:cg 1.5s ease-in-out infinite alternate}
+.state-chase #boy-group{animation:cb 1.5s ease-in-out .35s infinite alternate}
+.state-chase .torso{animation:lb .24s linear infinite}
+.state-chase #girl-arm-l,.state-chase #boy-arm-l{transform:rotate(55deg)}.state-chase #girl-arm-r,.state-chase #boy-arm-r{transform:rotate(-55deg)}
+@keyframes tw2{0%,100%{transform:translateX(14px) scaleX(1)}25%,75%{transform:translateX(14px) scaleX(.12)}50%{transform:translateX(14px) scaleX(-1)}}
+.state-twirl #girl-group{animation:tw2 1.6s linear infinite;transform-origin:50% 100%}
+.state-twirl #boy-group{transform:translateX(-20px)}.state-twirl #boy-arm-l{transform:rotate(150deg)}.state-twirl #girl-arm-r{transform:rotate(-150deg)}
+.state-stargaze #girl-group{transform:translateX(22px)}.state-stargaze #boy-group{transform:translateX(-22px)}
+.state-stargaze #girl-head{transform:rotate(9deg) translate(5px,2px)}.state-stargaze #boy-head{transform:rotate(-9deg) translate(-5px,2px)}
+.state-stargaze #girl-arm-r{transform:rotate(-30deg)}.state-stargaze #boy-arm-l{transform:rotate(30deg)}.state-stargaze #hands{opacity:1}.state-stargaze .blush{opacity:.5}
+@keyframes ck1{0%,100%{transform:rotate(-62deg)}50%{transform:rotate(-78deg)}}
+@keyframes ck2{0%,100%{transform:rotate(62deg)}50%{transform:rotate(78deg)}}
+.state-cheers #girl-group{transform:translateX(18px)}.state-cheers #boy-group{transform:translateX(-18px)}
+.state-cheers #girl-arm-r{animation:ck1 1.2s ease-in-out infinite}.state-cheers #boy-arm-l{animation:ck2 1.2s ease-in-out infinite}
+.state-cheers #girl-head{transform:rotate(5deg)}.state-cheers #boy-head{transform:rotate(-5deg)}
+@keyframes pt2{0%,100%{transform:rotate(116deg)}50%{transform:rotate(132deg)}}
+.state-pet #girl-group{transform:translateX(18px)}.state-pet #boy-group{transform:translateX(-22px)}
+.state-pet #boy-arm-l{animation:pt2 1.2s ease-in-out infinite}.state-pet #girl-head{transform:rotate(9deg) translate(3px,2px)}.state-pet #boy-head{transform:rotate(-8deg)}.state-pet .blush.g{opacity:1}
+#top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding:8px 0 12px;background:var(--bg1);border-bottom:1px solid var(--bd);box-shadow:0 10px 20px -14px rgba(190,24,93,.5)}
+#top #msg{margin:2px auto 8px}
+#stage{width:calc(100% - 24px);max-width:calc(42vh*1.58);margin:0 auto}
+@media (max-height:520px){#top{position:static}}
+#top h1{font-size:1.5rem;margin:2px 12px 4px}
+#stage{max-width:calc(36vh*1.58)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#3a0b1d;--bg2:#120509;--card:rgba(28,9,17,.78)}:root:not([data-theme="light"]) #top{background:#220a14}}
+:root[data-theme="dark"]{--bg1:#3a0b1d;--bg2:#120509;--card:rgba(28,9,17,.78)}
+:root[data-theme="dark"] #top{background:#220a14}
+svg.t-sunset{--s1:#9f1239;--s2:#fb7185;--s3:#fdba74}
+svg.t-night{--s1:#12050a;--s2:#3b0a24;--s3:#7f1d3f;--tint:#5b1030}
+#moon circle+circle{fill:#3b0a24}
+.state-dance{--ac:#f472b6}.state-whisper{--ac:#fb7185}.state-twirl{--ac:#f9a8d4}.state-bow{--ac:#fda4af}
+:root{padding-top:0;padding-bottom:0}
+html,body{height:100%}
+body{height:100dvh;min-height:0;overflow:hidden;padding:max(14px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px))}
+main{height:100%;display:flex;flex-direction:column}
+#top{position:static;flex:none;border-bottom:1px solid var(--bd)}
+#sc{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:4px}
+.bub::before{display:block;font-size:.72em;letter-spacing:.04em;margin-bottom:2px;color:#db2777}.bub.g::before{content:"Melisita"}.bub.b::before{content:"Gaddiel"}
+.state-icecream{--ac:#fbcfe8}.state-umbrella{--ac:#93c5fd}.state-picnic{--ac:#fca5a5}.state-bench{--ac:#fdba74}.state-propose{--ac:#fde68a}
+.ic,.umb,.pk,.bn,.rg{opacity:0;transition:opacity .4s}
+.state-icecream .ic,.state-umbrella .umb,.state-picnic .pk,.state-bench .bn,.state-propose .rg{opacity:1}
+.state-icecream #girl-group{transform:translateX(20px)}.state-icecream #boy-group{transform:translateX(-20px)}
+.state-icecream #girl-arm-r{transform:rotate(-70deg)}.state-icecream #boy-arm-l{transform:rotate(70deg)}
+.state-icecream #girl-head{transform:rotate(6deg)}.state-icecream #boy-head{transform:rotate(-6deg)}.state-icecream .blush{opacity:.7}
+.state-umbrella #girl-group{transform:translateX(18px)}.state-umbrella #boy-group{transform:translateX(-18px)}
+.state-umbrella #girl-head{transform:rotate(5deg)}.state-umbrella #boy-head{transform:rotate(-5deg)}.state-umbrella .blush{opacity:.7}
+.state-picnic #girl-group{transform:translate(22px,30px)}.state-picnic #boy-group{transform:translate(-22px,30px)}
+.state-picnic #girl-head{transform:rotate(7deg)}.state-picnic #boy-head{transform:rotate(-7deg)}.state-picnic .blush{opacity:.7}
+.state-bench #girl-group{transform:translate(24px,20px)}.state-bench #boy-group{transform:translate(-24px,20px)}
+.state-bench #girl-head{transform:rotate(9deg) translate(4px,2px)}.state-bench #boy-head{transform:rotate(-9deg) translate(-4px,2px)}.state-bench .blush{opacity:.7}
+.state-propose #boy-group{transform:translate(-26px,28px)}.state-propose #boy-arm-l{transform:rotate(78deg)}.state-propose #boy-head{transform:rotate(-4deg)}
+.state-propose #girl-group{transform:translateX(18px)}.state-propose #girl-arm-l{transform:rotate(145deg)}.state-propose #girl-arm-r{transform:rotate(-145deg)}.state-propose .blush{opacity:1}
+#rain,#snow,#pud,#fw{opacity:0;transition:opacity .6s;pointer-events:none}
+.w-rain #rain,.w-rain #pud,.w-snow #snow,.state-propose #fw{opacity:1}
+#wx{fill:#334155;opacity:0;transition:opacity .8s;pointer-events:none}.w-rain #wx{opacity:.3}.w-snow #wx{fill:#e2e8f0;opacity:.18}
+#sg{fill:#fff;opacity:0;transition:opacity 1s}.w-snow #sg{opacity:.72}
+.w-rain #sun,.w-snow #sun{opacity:.25}.t-night.w-rain #sun,.t-night.w-snow #sun{opacity:0}
+.rd{stroke:#bfdbfe;stroke-width:1.6;stroke-linecap:round;animation:rf .7s linear infinite}
+@keyframes rf{from{transform:translate(0,-40px)}to{transform:translate(-14px,400px)}}
+.sn{fill:#fff;animation:sf linear infinite}
+@keyframes sf{from{transform:translate(0,-10px)}50%{transform:translate(14px,190px)}to{transform:translate(-6px,390px)}}
+.pd{fill:#bae6fd;opacity:.5}
+.rp{fill:none;stroke:#fff;stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center;animation:rpl 1.4s ease-out infinite}
+@keyframes rpl{from{transform:scale(.2);opacity:.8}to{transform:scale(1.2);opacity:0}}
+.fb{opacity:0;transform-box:fill-box;transform-origin:center;animation:fwb 1.8s ease-out infinite}.fb line{stroke-width:2.5;stroke-linecap:round}
+@keyframes fwb{0%{transform:scale(.1);opacity:1}70%{opacity:1}100%{transform:scale(1.4);opacity:0}}
+.wj{stroke-dasharray:6 5;animation:wd .8s linear infinite}@keyframes wd{to{stroke-dashoffset:-22}}
+.bl{transform-box:fill-box;transform-origin:50% 100%;animation:bo 3.5s ease-in-out infinite}@keyframes bo{50%{transform:rotate(4deg)}}
+.dk{animation:dkm 7s ease-in-out infinite alternate}@keyframes dkm{to{transform:translateX(44px)}}
+#lt{position:fixed;inset:0;z-index:99;background:rgba(10,2,6,.7);align-items:center;justify-content:center;padding:18px;display:none;backdrop-filter:blur(4px)}#lt.on{display:flex}
+.lc{width:100%;max-width:460px;max-height:86dvh;overflow:auto;background:linear-gradient(160deg,#3a0b1d,#1c0911);color:#fce7f3;border:1px solid rgba(244,114,182,.5);border-radius:24px;padding:20px 20px 16px;box-shadow:0 20px 60px -10px rgba(244,63,94,.5);animation:lpop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes lpop{from{transform:scale(.7);opacity:0}}
+.lh{font-family:Pacifico,cursive;font-size:1.5rem;text-align:center;color:#fb7185;margin-bottom:10px}
+#ltx{white-space:pre-wrap;line-height:1.55;font-weight:700;font-size:.98rem;min-height:5em}
+#lta{width:100%;min-height:200px;border-radius:14px;border:1px solid rgba(244,114,182,.5);background:rgba(255,255,255,.08);color:#fce7f3;font:inherit;font-weight:700;padding:12px;resize:vertical}
+.lb{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+.bub{top:auto;bottom:77%;width:max-content;max-width:42%;padding:6px 10px;font-size:clamp(.62rem,2.2vw,.82rem);transform:translate(-50%,8px) scale(.9)}
+.bub.show{transform:translateX(-50%)}
+.bub.g{left:39.7%;right:auto}.bub.b{left:60.5%;right:auto}
+.bub.g::after,.bub.b::after{left:50%;right:auto;margin-left:-6px}
+.bub::before{display:inline;margin:0 5px 0 0;font-size:.85em;font-weight:700}
+.bub.g::before{content:"Melisita:"}.bub.b::before{content:"Gaddiel:"}
+.bub{bottom:72%;max-width:50%;padding:6px 11px;font-size:clamp(.6rem,2vw,.78rem);line-height:1.2}
+.bub::before{display:block;margin:0 0 2px;font-size:.78em;font-weight:700;letter-spacing:.03em;color:#db2777}
+.bub.g::before{content:"Melisita"}.bub.b::before{content:"Gaddiel"}
 
-        /* Visibilidad de expresiones */
-        .expr {
-            opacity: 0;
-            transition: opacity 0.25s ease;
-        }
-        .expr.active {
-            opacity: 1;
-        }
-
-        /* --- Animación de respiración y parpadeo (Idle) --- */
-        @keyframes breathe {
-            0%, 100% { transform: translateY(0px) scaleY(1); }
-            50% { transform: translateY(-2.5px) scaleY(1.015); }
-        }
-
-        .state-idle #girl-torso-group { animation: breathe 3.8s ease-in-out infinite; }
-        .state-idle #boy-torso-group { animation: breathe 4.2s ease-in-out infinite 0.5s; }
-
-        @keyframes blink {
-            0%, 92%, 100% { transform: scaleY(1); }
-            96% { transform: scaleY(0.1); }
-        }
-        .eye-blink {
-            transform-origin: center;
-            animation: blink 4.5s infinite;
-        }
-        #boy-eyes-open.eye-blink {
-            animation-delay: 1.2s;
-        }
-
-        /* --- Hojas cayendo en el fondo --- */
-        @keyframes leafFall {
-            0% { transform: translate(0, -20px) rotate(0deg); opacity: 0; }
-            15% { opacity: 0.75; }
-            85% { opacity: 0.75; }
-            100% { transform: translate(60px, 340px) rotate(320deg); opacity: 0; }
-        }
-        .falling-leaf {
-            animation: leafFall linear infinite;
-            opacity: 0;
-        }
-
-        /* --- Corazones flotantes --- */
-        @keyframes floatHeart {
-            0% { transform: translateY(0) scale(0.4); opacity: 0; }
-            20% { opacity: 1; transform: translateY(-18px) scale(1); }
-            80% { opacity: 0.9; transform: translateY(-65px) scale(1.1); }
-            100% { transform: translateY(-90px) scale(0.8); opacity: 0; }
-        }
-        .heart-active {
-            animation: floatHeart 2.4s ease-out infinite;
-        }
-
-        /* --- Destellos y notas de risa --- */
-        @keyframes sparklePop {
-            0%, 100% { transform: scale(0.3) rotate(0deg); opacity: 0; }
-            50% { transform: scale(1.1) rotate(25deg); opacity: 1; }
-        }
-        .sparkle-active {
-            animation: sparklePop 1.6s ease-in-out infinite;
-        }
-
-        /* =========================================================
-           ESTADOS / ACCIONES
-           ========================================================= */
-
-        /* 1. BESAR (Kiss) */
-        .state-kiss #girl-group { transform: translateX(22px); }
-        .state-kiss #boy-group { transform: translateX(-28px); }
-        .state-kiss #girl-head { transform: rotate(8deg) translate(4px, 2px); }
-        .state-kiss #boy-head { transform: rotate(-22deg) translate(-16px, 6px); }
-        .state-kiss #boy-arm-left { transform: rotate(35deg) translate(-6px, -6px); }
-        .state-kiss #girl-arm-right { transform: rotate(-18deg); }
-        .state-kiss #girl-blush, .state-kiss #boy-blush { opacity: 0.85; }
-        .state-kiss #girl-shadow { transform: translateX(22px) scaleX(1.05); }
-        .state-kiss #boy-shadow { transform: translateX(-28px) scaleX(1.05); }
-
-        /* 2. ABRAZAR (Hug) */
-        @keyframes hugSqueeze {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.025); }
-        }
-        .state-hug #girl-group { transform: translateX(36px); }
-        .state-hug #boy-group { transform: translateX(-36px); }
-        .state-hug #girl-head { transform: rotate(12deg) translate(6px, 4px); }
-        .state-hug #boy-head { transform: rotate(-12deg) translate(-6px, 4px); }
-        .state-hug #girl-arm-right { transform: rotate(-58deg) translate(12px, -8px); }
-        .state-hug #boy-arm-left { transform: rotate(58deg) translate(-12px, -8px); }
-        .state-hug #girl-arm-left { transform: rotate(-14deg); }
-        .state-hug #boy-arm-right { transform: rotate(14deg); }
-        .state-hug #girl-blush, .state-hug #boy-blush { opacity: 0.7; }
-        .state-hug #girl-shadow { transform: translateX(32px) scaleX(1.1); }
-        .state-hug #boy-shadow { transform: translateX(-32px) scaleX(1.1); }
-        .state-hug #characters-wrapper { animation: hugSqueeze 2.2s ease-in-out infinite; transform-origin: 300px 300px; }
-
-        /* 3. AGARRARSE DE LA MANO (Hold Hands) */
-        @keyframes swayArms {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(7deg); }
-        }
-        @keyframes swayArmsReverse {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(-7deg); }
-        }
-        .state-hold #girl-group { transform: translateX(18px); }
-        .state-hold #boy-group { transform: translateX(-18px); }
-        .state-hold #girl-head { transform: rotate(4deg); }
-        .state-hold #boy-head { transform: rotate(-4deg); }
-        .state-hold #girl-arm-right { transform: rotate(-28deg); }
-        .state-hold #boy-arm-left { transform: rotate(28deg); }
-        .state-hold #held-hands-group { opacity: 1; animation: swayArms 2.4s ease-in-out infinite; transform-origin: center top; }
-        .state-hold #girl-blush, .state-hold #boy-blush { opacity: 0.45; }
-        .state-hold #girl-shadow { transform: translateX(18px); }
-        .state-hold #boy-shadow { transform: translateX(-18px); }
-
-        /* 4. SONROJARSE (Blush) */
-        @keyframes shyShake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-1.5px); }
-            75% { transform: translateX(1.5px); }
-        }
-        .state-blush #girl-head { transform: rotate(-9deg) translate(-2px, 3px); }
-        .state-blush #boy-head { transform: rotate(9deg) translate(2px, 3px); }
-        .state-blush #girl-blush, .state-blush #boy-blush { opacity: 1; }
-        .state-blush #girl-arm-right { transform: rotate(20deg) translate(-4px, -4px); }
-        .state-blush #boy-arm-left { transform: rotate(-20deg) translate(4px, -4px); }
-        .state-blush #girl-torso-group { animation: shyShake 0.45s ease-in-out infinite; }
-        .state-blush #boy-torso-group { animation: shyShake 0.5s ease-in-out infinite; }
-
-        /* 5. REÍRSE (Laugh) */
-        @keyframes laughBounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-7px); }
-        }
-        .state-laugh #girl-group { animation: laughBounce 0.32s ease-in-out infinite; }
-        .state-laugh #boy-group { animation: laughBounce 0.32s ease-in-out infinite 0.14s; }
-        .state-laugh #girl-head { transform: rotate(-6deg) translateY(-2px); }
-        .state-laugh #boy-head { transform: rotate(6deg) translateY(-2px); }
-        .state-laugh #girl-arm-left { transform: rotate(35deg); }
-        .state-laugh #girl-arm-right { transform: rotate(-35deg); }
-        .state-laugh #boy-arm-left { transform: rotate(35deg); }
-        .state-laugh #boy-arm-right { transform: rotate(-35deg); }
-        .state-laugh #girl-blush, .state-laugh #boy-blush { opacity: 0.6; }
-
-        /* 6. SALTAR (Jump) */
-        @keyframes jumpAir {
-            0%, 100% { transform: translateY(0) scaleY(0.96); }
-            15% { transform: translateY(4px) scaleY(0.92); }
-            50% { transform: translateY(-58px) scaleY(1.04); }
-            85% { transform: translateY(3px) scaleY(0.94); }
-        }
-        @keyframes shadowShrink {
-            0%, 100% { transform: scale(1); opacity: 0.25; }
-            15% { transform: scale(1.08); opacity: 0.3; }
-            50% { transform: scale(0.55); opacity: 0.12; }
-            85% { transform: scale(1.06); opacity: 0.28; }
-        }
-        .state-jump #girl-group { animation: jumpAir 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) infinite; }
-        .state-jump #boy-group { animation: jumpAir 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) infinite 0.08s; }
-        .state-jump #girl-shadow { animation: shadowShrink 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) infinite; }
-        .state-jump #boy-shadow { animation: shadowShrink 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) infinite 0.08s; }
-        .state-jump #girl-arm-left { transform: rotate(145deg); }
-        .state-jump #girl-arm-right { transform: rotate(-145deg); }
-        .state-jump #boy-arm-left { transform: rotate(145deg); }
-        .state-jump #boy-arm-right { transform: rotate(-145deg); }
-        .state-jump #girl-blush, .state-jump #boy-blush { opacity: 0.5; }
-
-        /* Estilo de botón activo */
-        .action-btn {
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-        .action-btn:active {
-            transform: scale(0.95);
-        }
-        .action-btn.active {
-            background-color: rgba(236, 72, 153, 0.85);
-            color: #ffffff;
-            border-color: rgba(244, 114, 182, 0.7);
-            box-shadow: 0 8px 24px -4px rgba(236, 72, 153, 0.5);
-        }
-    </style>
+/* moto */
+#road{display:none}.state-moto #road{display:inline}
+.state-moto #park,.state-moto #aura,.state-moto #props,.state-moto .bf{display:none}
+.state-moto #pair{visibility:hidden}.state-moto .blush{opacity:.6}
+.mt-sc{animation:mtsc 20s linear infinite}@keyframes mtsc{to{transform:translateX(-600px)}}
+.mt-k80{animation:mtk80 .5s linear infinite}@keyframes mtk80{to{transform:translateX(-80px)}}
+.mt-k100{animation:mtk100 .5s linear infinite}@keyframes mtk100{to{transform:translateX(-100px)}}
+.mt-sp{animation:mtsp 1.1s linear infinite}@keyframes mtsp{to{transform:rotate(360deg)}}
+.mt-b{animation:mtb .45s ease-in-out infinite}@keyframes mtb{30%{transform:translateY(-1.8px) rotate(-.3deg)}65%{transform:translateY(.8px) rotate(.2deg)}}
+.mt-wl line{stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.55}@keyframes mtwl{to{transform:translateX(-780px)}}
+.mt-d{fill:#e7e5e4;opacity:0;transform-box:fill-box;transform-origin:center;animation:mtd 1s ease-out infinite}
+@keyframes mtd{0%{transform:translate(0,0) scale(.4);opacity:.6}100%{transform:translate(-60px,-10px) scale(1.5);opacity:0}}
+.mbeam{opacity:0;transition:opacity 1s}.t-night .mbeam{opacity:.6}.t-sunset .mbeam{opacity:.25}
+.moto .bub.g{left:43%}.moto .bub.b{left:54.5%}
+</style>
 </head>
-<body class="flex items-center justify-center p-4 sm:p-6">
+<body>
+<main>
+<div id="top"><h1>Momentos en el Parque</h1><div id="msg"></div>
+<div id="stage"><div class="bub g" id="bg"></div><div class="bub b" id="bb"></div>
+<svg id="scene" viewBox="0 0 600 380" class="state-idle t-day eyes-open gm-smile bm-smile" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="sk" offset="0" style="stop-color:var(--s1)"/><stop class="sk" offset=".65" style="stop-color:var(--s2)"/><stop class="sk" offset="1" style="stop-color:var(--s3)"/></linearGradient>
+<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#4ade80"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#16a34a"/></linearGradient>
+<linearGradient id="tr" x1="0" x2="1"><stop offset="0" stop-color="#78716c"/><stop offset=".5" stop-color="#a8a29e"/><stop offset="1" stop-color="#57534e"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#fef08a" stop-opacity=".95"/><stop offset="1" stop-color="#fef08a" stop-opacity="0"/></radialGradient>
+<radialGradient id="bl"><stop offset="0" stop-color="#f472b6" stop-opacity=".9"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+<radialGradient id="ag"><stop offset="0" style="stop-color:var(--ac,#f472b6)" stop-opacity=".75"/><stop offset="1" style="stop-color:var(--ac,#f472b6)" stop-opacity="0"/></radialGradient>
+<g id="tg"><path d="M0,0V-16M0,-4Q-8,-8-7,-14M0,-4Q8,-8 7,-14" stroke="#15803d" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M-6,-17Q-8,-28-3,-31L0,-25L3,-31Q8,-28 6,-17Q0,-11-6,-17Z" fill="currentColor"/></g>
+<path id="heart" d="M0,6 C-12,-4 -8,-14 0,-8 C8,-14 12,-4 0,6Z"/>
+</defs>
+<rect width="600" height="380" fill="url(#sky)"/>
+<g id="stars" fill="#fff"><circle class="star" cx="60" cy="40" r="1.6"/><circle class="star" cx="180" cy="25" r="1.2" style="animation-delay:.6s"/><circle class="star" cx="300" cy="55" r="1.8" style="animation-delay:1.1s"/><circle class="star" cx="400" cy="22" r="1.3" style="animation-delay:.3s"/><circle class="star" cx="250" cy="100" r="1.2" style="animation-delay:1.7s"/><circle class="star" cx="120" cy="110" r="1.4" style="animation-delay:2s"/></g>
+<g id="sun"><circle r="65" fill="url(#glow)"/><circle r="24" fill="#fef9c3"/></g>
+<g id="moon" transform="translate(520 60)"><circle r="22" fill="#f8fafc"/><circle cx="8" cy="-4" r="19" fill="#1e1b4b" opacity=".35"/></g>
+<g id="cl" fill="#fff" opacity=".7"><path d="M130,65 Q145,45 168,52 Q185,40 205,55 Q220,55 220,68Z"/><path d="M360,82 Q378,62 400,69 Q422,55 445,72 Q462,72 462,86Z"/></g>
+<g class="shoot"><path d="M560,20 L520,40" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="562" cy="19" r="4" fill="#fef08a"/></g>
+<g id="park"><!-- Árbol de cerezo -->
+<g id="tree2"><ellipse cx="480" cy="294" rx="52" ry="8" fill="#000" opacity=".15"/><path d="M454,298 Q472,282 467,230 Q462,150 468,96 L494,96 Q498,150 493,230 Q491,284 508,298Z" fill="#7c4a2d"/><path d="M482,298 Q488,272 486,220 Q484,150 490,96 L494,96 Q498,150 493,230 Q491,284 508,298Z" fill="#5a3320" opacity=".55"/><path d="M472,170 Q452,150 440,118 M488,150 Q510,128 524,100 M476,120 Q462,104 458,84" stroke="#7c4a2d" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M474,235 Q478,200 476,165 M487,255 Q491,215 488,180" stroke="#4a2a1a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".5"/><circle cx="478" cy="58" r="54" fill="#15803d"/><circle cx="434" cy="96" r="40" fill="#16a34a"/><circle cx="524" cy="88" r="48" fill="#16a34a"/><circle cx="452" cy="122" r="30" fill="#22c55e"/><circle cx="502" cy="112" r="40" fill="#22c55e"/><circle cx="554" cy="114" r="34" fill="#22c55e"/><circle cx="462" cy="44" r="28" fill="#4ade80"/><circle cx="526" cy="64" r="24" fill="#4ade80"/><circle cx="428" cy="82" r="18" fill="#4ade80"/><circle cx="490" cy="94" r="20" fill="#86efac" opacity=".7"/><g fill="#dcfce7" opacity=".55"><circle cx="448" cy="60" r="3"/><circle cx="500" cy="40" r="3"/><circle cx="540" cy="90" r="3"/><circle cx="420" cy="104" r="3"/><circle cx="470" cy="130" r="3"/><circle cx="520" cy="126" r="3"/><circle cx="482" cy="72" r="2.5"/></g></g>
+<g display="none"><path d="M440,290 Q452,200 436,60 L506,60 Q486,205 516,290Z" fill="url(#tr)"/><path d="M458,262 Q468,215 458,150 M486,270 Q478,220 488,120 M472,90 L476,140" stroke="#44403c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".45"/><circle cx="430" cy="70" r="52" fill="#16a34a"/><circle cx="495" cy="45" r="64" fill="#15803d"/><circle cx="552" cy="85" r="50" fill="#16a34a"/><circle cx="452" cy="104" r="6" fill="#f9a8d4"/><circle cx="510" cy="82" r="6" fill="#fbcfe8"/><circle cx="470" cy="45" r="6" fill="#f9a8d4"/></g>
+<g fill="#16a34a" opacity=".85"><circle cx="40" cy="260" r="38"/><circle cx="88" cy="268" r="30"/><circle cx="135" cy="272" r="24"/></g>
+<path d="M0,265 Q150,248 300,262 T600,255 L600,380 L0,380Z" fill="url(#g1)"/>
+<path d="M0,285 Q180,275 360,290 T600,282 L600,380 L0,380Z" fill="url(#g2)"/>
+<g fill="#a16207" opacity=".55"><ellipse cx="60" cy="330" rx="7" ry="3" transform="rotate(20 60 330)"/><ellipse cx="150" cy="350" rx="6" ry="3" transform="rotate(-25 150 350)"/><ellipse cx="450" cy="340" rx="7" ry="3" transform="rotate(30 450 340)"/><ellipse cx="540" cy="320" rx="6" ry="3"/><ellipse cx="100" cy="310" rx="5" ry="2.5" transform="rotate(10 100 310)"/></g>
+<g><circle cx="75" cy="315" r="4" fill="#fef08a"/><circle cx="95" cy="332" r="3.5" fill="#fbcfe8"/><circle cx="485" cy="325" r="4" fill="#fef08a"/><circle cx="520" cy="310" r="3.5" fill="#fbcfe8"/></g>
+<g><use href="#tg" x="60" y="322" style="color:#f43f5e"/><use href="#tg" x="82" y="336" style="color:#f472b6"/><use href="#tg" x="104" y="320" style="color:#facc15"/><use href="#tg" x="470" y="330" style="color:#f472b6"/><use href="#tg" x="496" y="318" style="color:#f43f5e"/><use href="#tg" x="524" y="334" style="color:#fb7185"/><use href="#tg" x="30" y="300" style="color:#fb923c"/></g>
+<g fill="#f9a8d4"><ellipse class="petal" cx="420" cy="10" rx="6" ry="3" style="animation-duration:7s"/><ellipse class="petal" cx="260" cy="10" rx="5" ry="2.5" style="animation-duration:9s;animation-delay:2s"/><ellipse class="petal" cx="480" cy="10" rx="6" ry="3" fill="#fbcfe8" style="animation-duration:8s;animation-delay:4s"/><ellipse class="petal" cx="150" cy="10" rx="4.5" ry="2.5" fill="#fecdd3" style="animation-duration:10s;animation-delay:1s"/></g>
+<path id="sg" d="M0,265 Q150,248 300,262 T600,255 L600,380 L0,380Z"/>
+<g id="pud"></g>
+<g class="bn"><rect x="176" y="236" width="248" height="11" rx="4" fill="#b45309"/><rect x="176" y="254" width="248" height="11" rx="4" fill="#b45309"/><rect x="180" y="236" width="9" height="62" fill="#92400e"/><rect x="411" y="236" width="9" height="62" fill="#92400e"/></g>
+<g id="fnt"><ellipse cx="566" cy="306" rx="30" ry="8" fill="#94a3b8"/><ellipse cx="566" cy="303" rx="26" ry="6" fill="#7dd3fc"/><rect x="562" y="276" width="8" height="26" fill="#a8a29e"/><ellipse cx="566" cy="276" rx="12" ry="3.5" fill="#a8a29e"/><path class="wj" d="M566,274 Q556,252 546,276 M566,274 Q576,252 586,276 M566,274 V250" stroke="#bae6fd" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<ellipse cx="150" cy="357" rx="52" ry="12" fill="#7dd3fc" opacity=".85" stroke="#bae6fd" stroke-width="2"/><text class="dk" x="112" y="355" font-size="15">🦆</text><text class="dk" x="130" y="365" font-size="13" style="animation-delay:-3.5s">🦆</text>
+<ellipse cx="250" cy="340" rx="90" ry="11" fill="#14532d" opacity=".2"/>
+<g id="gd"></g></g>
+<g id="road"><defs><linearGradient id="beamg"><stop offset="0" stop-color="#fef9c3" stop-opacity=".85"/><stop offset="1" stop-color="#fef9c3" stop-opacity="0"/></linearGradient><g id="tM"><path d="M0,268V232L70,198L130,230L190,205L260,238L330,200L400,234L470,206L540,236L600,232V268Z" fill="#a78bfa"/><path d="M0,268V205L50,170L90,200L140,148L200,210L250,180L300,215L350,160L410,205L470,175L520,205L560,185L600,205V268Z" fill="#c4b5fd" opacity=".95"/><path d="M130,160L140,148L152,164L140,160ZM342,172L350,160L360,174L350,170Z" fill="#fff" opacity=".85"/></g><g id="tH"><path d="M0,320V258Q100,214 200,248T400,242T600,258V320Z" fill="#86efac"/><path d="M0,320V272Q150,246 300,270T600,272V320Z" fill="#4ade80"/></g><g id="tT"><g transform="translate(30 302)"><rect x="-3" y="-24" width="6" height="24" fill="#7c4a2d"/><circle cy="-34" r="17" fill="#15803d"/><circle cx="-10" cy="-26" r="11" fill="#16a34a"/><circle cx="11" cy="-27" r="11" fill="#22c55e"/></g><g transform="translate(115 302)"><rect x="-3" y="-24" width="6" height="24" fill="#7c4a2d"/><circle cy="-34" r="17" fill="#f472b6"/><circle cx="-10" cy="-26" r="11" fill="#f9a8d4"/><circle cx="11" cy="-27" r="11" fill="#fbcfe8"/></g><g transform="translate(200 302)"><rect x="-3" y="-24" width="6" height="24" fill="#7c4a2d"/><circle cy="-34" r="17" fill="#15803d"/><circle cx="-10" cy="-26" r="11" fill="#16a34a"/><circle cx="11" cy="-27" r="11" fill="#22c55e"/></g><g transform="translate(300 302)"><rect x="-3" y="-24" width="6" height="24" fill="#7c4a2d"/><circle cy="-34" r="17" fill="#15803d"/><circle cx="-10" cy="-26" r="11" fill="#16a34a"/><circle cx="11" cy="-27" r="11" fill="#22c55e"/></g><g transform="translate(520 302)"><rect x="-3" y="-24" width="6" height="24" fill="#7c4a2d"/><circle cy="-34" r="17" fill="#f472b6"/><circle cx="-10" cy="-26" r="11" fill="#f9a8d4"/><circle cx="11" cy="-27" r="11" fill="#fbcfe8"/></g><g transform="translate(575 302)"><rect x="-3" y="-24" width="6" height="24" fill="#7c4a2d"/><circle cy="-34" r="17" fill="#15803d"/><circle cx="-10" cy="-26" r="11" fill="#16a34a"/><circle cx="11" cy="-27" r="11" fill="#22c55e"/></g><rect x="390" y="262" width="4" height="40" fill="#78716c"/><rect x="462" y="262" width="4" height="40" fill="#78716c"/><rect x="372" y="248" width="112" height="36" rx="5" fill="#15803d" stroke="#fff" stroke-width="2"/><text x="428" y="262" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">Destino:</text><text x="428" y="277" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">tu corazón 💖</text></g></defs><g class="mt-sc" style="animation-duration:60s"><use href="#tM"/><use href="#tM" x="600"/></g><g class="mt-sc" style="animation-duration:20s"><use href="#tH"/><use href="#tH" x="600"/></g><rect y="296" width="600" height="26" fill="#22c55e"/><rect y="296" width="600" height="3" fill="#86efac"/><g class="mt-sc" style="animation-duration:5s"><use href="#tT"/><use href="#tT" x="600"/></g><rect x="-10" y="303" width="620" height="5" fill="#e4e4e7"/><g class="mt-k80"><rect x="-2" y="298" width="4" height="22" fill="#a1a1aa"/><rect x="-3" y="301" width="6" height="3" fill="#fb923c"/><rect x="78" y="298" width="4" height="22" fill="#a1a1aa"/><rect x="77" y="301" width="6" height="3" fill="#fb923c"/><rect x="158" y="298" width="4" height="22" fill="#a1a1aa"/><rect x="157" y="301" width="6" height="3" fill="#fb923c"/><rect x="238" y="298" width="4" height="22" fill="#a1a1aa"/><rect x="237" y="301" width="6" height="3" fill="#fb923c"/><rect x="318" y="298" width="4" height="22" fill="#a1a1aa"/><rect x="317" y="301" width="6" height="3" fill="#fb923c"/><rect x="398" y="298" width="4" height="22" fill="#a1a1aa"/><rect x="397" y="301" width="6" height="3" fill="#fb923c"/><rect x="478" y="298" width="4" height="22" fill="#a1a1aa"/><rect x="477" y="301" width="6" height="3" fill="#fb923c"/><rect x="558" y="298" width="4" height="22" fill="#a1a1aa"/><rect x="557" y="301" width="6" height="3" fill="#fb923c"/><rect x="638" y="298" width="4" height="22" fill="#a1a1aa"/><rect x="637" y="301" width="6" height="3" fill="#fb923c"/></g><rect y="320" width="600" height="60" fill="#52525b"/><rect y="324" width="600" height="2.5" fill="#f5f5f4" opacity=".85"/><rect y="373" width="600" height="2.5" fill="#f5f5f4" opacity=".85"/><g class="mt-k100"><rect x="0" y="344" width="50" height="4" rx="1" fill="#fde047"/><rect x="100" y="344" width="50" height="4" rx="1" fill="#fde047"/><rect x="200" y="344" width="50" height="4" rx="1" fill="#fde047"/><rect x="300" y="344" width="50" height="4" rx="1" fill="#fde047"/><rect x="400" y="344" width="50" height="4" rx="1" fill="#fde047"/><rect x="500" y="344" width="50" height="4" rx="1" fill="#fde047"/><rect x="600" y="344" width="50" height="4" rx="1" fill="#fde047"/><rect x="700" y="344" width="50" height="4" rx="1" fill="#fde047"/></g><g class="mt-wl"><line x1="640" x2="690" y1="150" y2="150" style="animation:mtwl 0.9s linear -0.2s infinite"/><line x1="640" x2="710" y1="205" y2="205" style="animation:mtwl 0.7s linear -0.5s infinite"/><line x1="640" x2="685" y1="255" y2="255" style="animation:mtwl 1.1s linear -0.1s infinite"/><line x1="640" x2="680" y1="185" y2="185" style="animation:mtwl 0.8s linear -0.6s infinite"/><line x1="640" x2="700" y1="235" y2="235" style="animation:mtwl 1s linear -0.3s infinite"/></g><g transform="translate(298 360)"><ellipse rx="125" ry="6" fill="#000" opacity=".28"/><g class="mt-b" id="moto"><g class="mbeam"><path d="M96,-148L340,-215V-78L96,-136Z" fill="url(#beamg)"/></g><g transform="translate(-92 -46) scale(1)"><g class="mt-sp"><circle r="38" fill="none" stroke="#18181b" stroke-width="8"/><circle r="43.5" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-dasharray="7 5"/><circle r="31" fill="none" stroke="#e5c15d" stroke-width="3"/><g stroke="#d9b24c" stroke-width="1.2"><line x2="31.0" y2="0.0"/><line x2="28.6" y2="11.9"/><line x2="21.9" y2="21.9"/><line x2="11.9" y2="28.6"/><line x2="0.0" y2="31.0"/><line x2="-11.9" y2="28.6"/><line x2="-21.9" y2="21.9"/><line x2="-28.6" y2="11.9"/><line x2="-31.0" y2="0.0"/><line x2="-28.6" y2="-11.9"/><line x2="-21.9" y2="-21.9"/><line x2="-11.9" y2="-28.6"/><line x2="-0.0" y2="-31.0"/><line x2="11.9" y2="-28.6"/><line x2="21.9" y2="-21.9"/><line x2="28.6" y2="-11.9"/></g><circle r="17" fill="none" stroke="#a1a1aa" stroke-width="3"/><circle r="6" fill="#fbbf24"/><circle r="2.5" fill="#78350f"/></g></g><g transform="translate(98 -49) scale(1.06)"><g class="mt-sp"><circle r="38" fill="none" stroke="#18181b" stroke-width="8"/><circle r="43.5" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-dasharray="7 5"/><circle r="31" fill="none" stroke="#e5c15d" stroke-width="3"/><g stroke="#d9b24c" stroke-width="1.2"><line x2="31.0" y2="0.0"/><line x2="28.6" y2="11.9"/><line x2="21.9" y2="21.9"/><line x2="11.9" y2="28.6"/><line x2="0.0" y2="31.0"/><line x2="-11.9" y2="28.6"/><line x2="-21.9" y2="21.9"/><line x2="-28.6" y2="11.9"/><line x2="-31.0" y2="0.0"/><line x2="-28.6" y2="-11.9"/><line x2="-21.9" y2="-21.9"/><line x2="-11.9" y2="-28.6"/><line x2="-0.0" y2="-31.0"/><line x2="11.9" y2="-28.6"/><line x2="21.9" y2="-21.9"/><line x2="28.6" y2="-11.9"/></g><circle r="17" fill="none" stroke="#a1a1aa" stroke-width="3"/><circle r="6" fill="#fbbf24"/><circle r="2.5" fill="#78350f"/></g></g><circle cx="-136" cy="-8" r="5" class="mt-d"/><circle cx="-136" cy="-8" r="5" class="mt-d" style="animation-delay:-.35s"/><circle cx="-136" cy="-8" r="5" class="mt-d" style="animation-delay:-.7s"/><path d="M-36,-58L-92,-46" stroke="#3f3f46" stroke-width="9" stroke-linecap="round"/><path d="M-56,-94L-46,-58" stroke="#ef4444" stroke-width="6" stroke-dasharray="3 2"/><path d="M24,-68Q40,-50 22,-36Q10,-30 -10,-32L-56,-34Q-70,-38 -74,-54" stroke="#d1d5db" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-72,-56L-128,-88" stroke="#e5e7eb" stroke-width="15" stroke-linecap="round"/><path d="M-74,-62L-126,-92" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/><path d="M-112,-80L-108,-94M-96,-72L-92,-86" stroke="#6b7280" stroke-width="2"/><path d="M-38,-44Q-40,-80 -16,-82L12,-82Q26,-74 24,-46Q10,-34 -14,-34Q-34,-34 -38,-44Z" fill="#52525b"/><path d="M-6,-80L4,-106L30,-98L22,-74Z" fill="#71717a"/><path d="M-3,-88L24,-80M0,-96L27,-88M3,-103L29,-96" stroke="#52525b" stroke-width="2"/><circle cx="-12" cy="-56" r="12" fill="#3f3f46" stroke="#a1a1aa" stroke-width="2"/><path d="M64,-122L34,-62L16,-36L-34,-34" stroke="#18181b" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-100,-112Q-130,-110 -147,-98L-144,-92Q-124,-97 -108,-97L-60,-98Q-48,-98 -46,-106V-112Z" fill="#18181b"/><rect x="-149" y="-103" width="6" height="8" rx="2" fill="#ef4444"/><path d="M-92,-100L-24,-100L-16,-80Q-50,-86 -86,-84Z" fill="#18181b"/><path d="M-84,-98L-62,-98L-70,-86L-90,-86Z" fill="#fff"/><path d="M-60,-98L-54,-98L-62,-86L-68,-86Z" fill="#ef4444"/><path d="M-106,-112Q-56,-122 -4,-121Q4,-120 3,-114Q-56,-110 -106,-103Z" fill="#0b0b0c"/><path d="M-4,-118Q20,-134 54,-126L68,-112Q60,-100 46,-92L8,-90Q-6,-100 -4,-118Z" fill="#111113"/><path d="M6,-92Q10,-114 34,-124Q18,-110 22,-92Z" fill="#fff"/><path d="M24,-92Q24,-108 42,-120Q32,-106 36,-92Z" fill="#ef4444"/><path d="M-4,-57H14M-56,-57H-42" stroke="#9ca3af" stroke-width="4" stroke-linecap="round"/><path d="M62,-134L80,-92" stroke="#d9a441" stroke-width="6" stroke-linecap="round"/><path d="M80,-92L98,-49" stroke="#1c1917" stroke-width="9" stroke-linecap="round"/><circle cx="98" cy="-49" r="4" fill="#d1d5db"/><path d="M70,-106Q86,-122 112,-112Q130,-104 142,-88L138,-84Q120,-96 106,-98Q86,-100 72,-98Z" fill="#111113"/><path d="M84,-113Q104,-121 124,-106" stroke="#ef4444" stroke-width="2" fill="none"/><path d="M62,-162Q80,-166 90,-154L94,-136Q86,-126 72,-126L62,-130Z" fill="#18181b"/><path d="M86,-152Q95,-150 96,-140Q92,-135 86,-137Z" fill="#fef9c3"/><path d="M60,-150L90,-152" stroke="#ef4444" stroke-width="2"/><path d="M60,-155L88,-158" stroke="#fff" stroke-width="2"/><path d="M58,-166Q66,-184 84,-178L80,-164Z" fill="#111113"/><path d="M60,-140Q58,-148 52,-151" stroke="#1f2937" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M54,-152L57,-182" stroke="#1f2937" stroke-width="2.5"/><ellipse cx="59" cy="-186" rx="8" ry="5" fill="#111" stroke="#9ca3af" stroke-width="1.5" transform="rotate(-15 59 -186)"/><path d="M66,-157Q50,-166 40,-152" stroke="#111827" stroke-width="3" fill="none"/><path d="M-52,-122L-16,-100L-48,-58" stroke="#334155" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-44" cy="-54" rx="12" ry="5.5" fill="#f8fafc"/><path d="M-52,-122L-44,-164" stroke="#fbcfe8" stroke-width="29" stroke-linecap="round"/><path d="M-52,-122L-44,-164" stroke="#fff" stroke-width="26" stroke-linecap="round"/><path d="M6,-122L36,-98L8,-58" stroke="#1e293b" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="14" cy="-54" rx="13" ry="5.5" fill="#18181b"/><path d="M6,-122L20,-164" stroke="#18181b" stroke-width="28" stroke-linecap="round"/><path d="M10,-148L28,-143M12,-155L30,-150M14,-162L32,-157" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M-42,-160L-22,-148" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M-22,-148L8,-142" stroke="#e3b496" stroke-width="8" stroke-linecap="round"/><circle cx="9" cy="-142" r="5" fill="#e3b496"/><path d="M20,-164L34,-146" stroke="#18181b" stroke-width="11" stroke-linecap="round"/><path d="M34,-146L50,-151" stroke="#e8bfa4" stroke-width="9" stroke-linecap="round"/><circle cx="51" cy="-151" r="5.5" fill="#e8bfa4"/><g transform="translate(-40 -194) scale(.46) translate(-238 -147)"><use href="#girl-head"/><path d="M190,164C180,86 212,58 240,58C268,58 296,86 286,164L274,164Q272,120 238,112Q204,120 202,164Z" fill="#f472b6"/><path d="M238,58V112" stroke="#fff" stroke-width="9"/><path d="M212,74Q226,64 240,64" stroke="#fff" opacity=".55" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M202,164Q206,198 238,200Q270,198 274,164" stroke="#27272a" stroke-width="4" fill="none"/></g><g transform="translate(26 -196) scale(.46) translate(-363 -144)"><use href="#boy-head"/><path d="M312,164C302,84 340,54 368,54C402,54 436,84 434,164L418,164Q412,120 363,114Q320,120 326,164Z" fill="#18181b"/><path d="M368,54V114" stroke="#facc15" stroke-width="9"/><path d="M338,70Q350,60 366,60" stroke="#fff" opacity=".45" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M326,164Q330,196 363,198Q396,196 418,164" stroke="#27272a" stroke-width="4" fill="none"/></g></g></g></g>
+<ellipse id="aura" cx="300" cy="215" rx="190" ry="130" fill="url(#ag)"/>
+<g id="pair">
+<!-- ELLA: cabello oscuro liso hacia atrás, ojos grandes, labios llenos, camiseta blanca -->
+<g id="girl-group" class="p"><g class="torso g">
+<rect x="214" y="275" width="20" height="58" rx="9" fill="#334155"/><rect x="242" y="275" width="20" height="58" rx="9" fill="#334155"/>
+<ellipse cx="223" cy="335" rx="13" ry="6" fill="#f8fafc"/><ellipse cx="253" cy="335" rx="13" ry="6" fill="#f8fafc"/>
+<g id="girl-arm-l" class="p"><rect x="190" y="206" width="18" height="56" rx="9" fill="#e3b496"/><path d="M188,200 Q199,192 211,202 L209,224 L189,224Z" fill="#fff"/></g>
+<g id="girl-arm-r" class="p"><rect x="266" y="206" width="18" height="56" rx="9" fill="#e3b496"/><path d="M263,202 Q275,192 286,200 L285,224 L265,224Z" fill="#fff"/><g class="ic" transform="translate(275 262) rotate(70)"><path d="M-5,-14L0,0L5,-14Z" fill="#d6a15a"/><circle cy="-17" r="6.5" fill="#f9a8d4"/><circle cy="-24" r="5" fill="#fef3c7"/></g><g class="gl" transform="translate(275 262) rotate(70)"><path d="M-5,-18H5L4,0H-4Z" fill="#fda4af" stroke="#fff" stroke-width="1.5"/><path d="M-5,-18H5" stroke="#fff" stroke-width="2"/></g><g class="cam"><rect x="268" y="256" width="14" height="22" rx="3" fill="#1e293b"/><circle cx="275" cy="262" r="2.5" fill="#7dd3fc"/></g></g>
+<path d="M206,202 Q238,195 270,202 L274,282 Q238,288 202,282Z" fill="#fff" stroke="#fbcfe8" stroke-width="1.5"/>
+<path d="M238,238 C228,228 232,220 238,226 C244,220 248,228 238,238Z" fill="#fb7185"/>
+<rect x="229" y="182" width="18" height="22" rx="6" fill="#e3b496"/>
+<g id="girl-head" class="p">
+<ellipse cx="196" cy="140" rx="15" ry="22" fill="#1e1b24"/>
+<circle cx="199" cy="150" r="8.5" fill="#e3b496"/><circle cx="277" cy="150" r="8.5" fill="#e3b496"/><circle cx="198" cy="158" r="3" fill="#e2e8f0"/><circle cx="278" cy="158" r="3" fill="#e2e8f0"/>
+<ellipse cx="238" cy="147" rx="38" ry="42" fill="#ecc1a4"/>
+<path d="M199,150 C196,108 216,96 238,96 C262,96 280,110 277,150 C272,126 262,114 246,111 Q232,110 224,114 C210,122 203,134 199,150Z" fill="#1e1b24"/>
+<path d="M232,100 Q240,112 232,126" stroke="#3f3f46" stroke-width="1.6" fill="none" opacity=".7"/>
+<path d="M212,133 Q222,126 232,131 M246,131 Q256,126 264,133" stroke="#1e1b24" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g class="blush g"><ellipse cx="214" cy="158" rx="12" ry="7" fill="url(#bl)"/><ellipse cx="262" cy="158" rx="12" ry="7" fill="url(#bl)"/></g>
+<g class="eo"><ellipse cx="222" cy="145" rx="6.5" ry="6.5" fill="#1e1b24"/><circle cx="224.5" cy="142.5" r="2.2" fill="#fff"/><ellipse cx="254" cy="145" rx="6.5" ry="6.5" fill="#1e1b24"/><circle cx="256.5" cy="142.5" r="2.2" fill="#fff"/><path d="M214,142 Q222,136 231,141 M245,141 Q254,136 262,142" stroke="#1e1b24" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+<path class="eh" d="M215,147 Q222,138 230,147 M246,147 Q254,138 262,147" stroke="#1e1b24" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+<g class="es"><ellipse cx="220" cy="146" rx="5.5" ry="6" fill="#1e1b24"/><circle cx="221.5" cy="144" r="1.9" fill="#fff"/><ellipse cx="252" cy="146" rx="5.5" ry="6" fill="#1e1b24"/><circle cx="253.5" cy="144" r="1.9" fill="#fff"/></g>
+<path d="M238,150 Q235,158 239,160" stroke="#c98f70" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<g class="mS g"><path d="M228,167 Q238,165 248,167 Q238,177 228,167Z" fill="#c2475f"/></g>
+<g class="mL g"><path d="M226,164 Q238,182 250,164Z" fill="#be123c"/><path d="M229,165 L247,165" stroke="#fff" stroke-width="2"/></g>
+<path class="mY g" d="M232,169 Q238,164 244,169 Q238,173 232,169Z" fill="#c2475f"/>
+</g></g></g>
+<!-- ÉL: gorra gris al revés, cabello oscuro, camiseta negra con rayas -->
+<g id="boy-group" class="p"><g class="torso b">
+<rect x="338" y="275" width="21" height="58" rx="9" fill="#1e293b"/><rect x="367" y="275" width="21" height="58" rx="9" fill="#1e293b"/>
+<ellipse cx="348" cy="335" rx="14" ry="6" fill="#18181b"/><ellipse cx="378" cy="335" rx="14" ry="6" fill="#18181b"/>
+<g id="boy-arm-r" class="p"><rect x="394" y="204" width="19" height="58" rx="9" fill="#e8bfa4"/><path d="M391,199 Q404,190 416,199 L415,224 L393,224Z" fill="#18181b"/></g>
+<g id="boy-arm-l" class="p"><rect x="313" y="204" width="19" height="58" rx="9" fill="#e8bfa4"/><path d="M310,199 Q323,190 335,199 L334,224 L312,224Z" fill="#18181b"/>
+<g class="ic" transform="translate(322 262) rotate(-70)"><path d="M-5,-14L0,0L5,-14Z" fill="#d6a15a"/><circle cy="-17" r="6.5" fill="#fb7185"/><circle cy="-24" r="5" fill="#fde68a"/></g><g class="rg" transform="translate(322 262) rotate(-78)"><rect x="-8" y="-14" width="16" height="14" rx="3" fill="#7f1d1d"/><path d="M-8,-9H8" stroke="#fda4af"/><circle cx="0" cy="-20" r="5" fill="none" stroke="#facc15" stroke-width="2.5"/><path d="M-3,-27L0,-31L3,-27L0,-24Z" fill="#e0f2fe"/></g><g class="gf" transform="translate(322 262) rotate(-78)"><rect x="-9" y="-18" width="18" height="18" rx="2" fill="#f472b6"/><path d="M-9,-10H9M0,-18V0" stroke="#fde047" stroke-width="3"/><path d="M0,-18Q-8,-26-3,-24M0,-18Q8,-26 3,-24" stroke="#fde047" stroke-width="2" fill="none"/></g><g class="lt" transform="translate(322 262) rotate(-78)"><rect x="-11" y="-16" width="22" height="15" rx="2" fill="#fff" stroke="#fda4af"/><path d="M-11,-16L0,-8L11,-16" stroke="#fda4af" fill="none"/><use href="#heart" transform="translate(0 -6) scale(.6)" fill="#f43f5e"/></g><g class="gl" transform="translate(322 262) rotate(-70)"><path d="M-5,-18H5L4,0H-4Z" fill="#fda4af" stroke="#fff" stroke-width="1.5"/><path d="M-5,-18H5" stroke="#fff" stroke-width="2"/></g><g class="fl"><g transform="translate(322 262) rotate(-78) scale(1.3)"><use href="#tg" transform="rotate(-16)" style="color:#f43f5e"/><use href="#tg" transform="rotate(16)" style="color:#f472b6"/><use href="#tg" style="color:#facc15"/></g></g></g>
+<path d="M328,198 Q363,192 398,198 L402,282 Q363,288 324,282Z" fill="#18181b"/>
+<path d="M348,197 L363,213 L378,197" fill="#e8bfa4"/>
+<g fill="none" stroke="#fff" stroke-linecap="round"><path d="M342,262 H384 M339,268 H387 M344,274 H382" stroke-width="2"/></g>
+<g fill="#fff"><path d="M363,254 C358,247 359,240 363,236 C367,240 368,247 363,254Z"/><path d="M362,255 C354,253 350,247 351,243 C357,243 361,248 362,255Z"/><path d="M364,255 C372,253 376,247 375,243 C369,243 365,248 364,255Z"/></g>
+<rect x="353" y="180" width="20" height="22" rx="6" fill="#e8bfa4"/>
+<g id="boy-head" class="p">
+<circle cx="322" cy="148" r="8.5" fill="#e8bfa4"/><circle cx="404" cy="148" r="8.5" fill="#e8bfa4"/>
+<path d="M394,126 Q426,128 430,150 Q424,156 400,142Z" fill="#27272a"/>
+<ellipse cx="363" cy="144" rx="40" ry="43" fill="#efc9ae"/>
+<path d="M320,134 C318,94 342,82 365,82 C392,82 410,96 408,134 C394,116 346,112 320,134Z" fill="#c4c1bd" stroke="#8d8a86" stroke-width="1.5"/>
+<rect x="388" y="100" width="14" height="6" rx="2" fill="#fff" opacity=".85"/>
+<path d="M322,136 Q328,120 337,134 Q345,119 353,135 Q362,119 371,133 Q381,121 389,132 Q397,122 402,136 L402,124 Q362,108 322,124Z" fill="#18181b"/>
+<path d="M336,134 Q346,129 355,134 M371,134 Q380,129 390,134" stroke="#18181b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<g class="blush b"><ellipse cx="340" cy="157" rx="12" ry="7" fill="url(#bl)"/><ellipse cx="386" cy="157" rx="12" ry="7" fill="url(#bl)"/></g>
+<g class="eo"><ellipse cx="347" cy="145" rx="5.2" ry="5.6" fill="#18181b"/><circle cx="349" cy="143" r="1.9" fill="#fff"/><ellipse cx="379" cy="145" rx="5.2" ry="5.6" fill="#18181b"/><circle cx="381" cy="143" r="1.9" fill="#fff"/></g>
+<path class="eh" d="M340,147 Q347,139 354,147 M372,147 Q379,139 386,147" stroke="#18181b" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+<g class="es"><ellipse cx="350" cy="146" rx="5" ry="5.3" fill="#18181b"/><circle cx="351.5" cy="144" r="1.8" fill="#fff"/><ellipse cx="382" cy="146" rx="5" ry="5.3" fill="#18181b"/><circle cx="383.5" cy="144" r="1.8" fill="#fff"/></g>
+<path d="M363,150 Q360,158 364,160" stroke="#c99a7c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path class="mS b" d="M354,166 Q363,174 372,166" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path class="mK b" d="M346,164 Q341,161 346,167 Q341,170 347,172" stroke="#9f1239" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<g class="mL b"><path d="M351,164 Q363,182 375,164Z" fill="#9f1239"/><path d="M354,165 L372,165" stroke="#fff" stroke-width="2"/></g>
+<path class="mY b" d="M358,167 Q363,164 368,167" stroke="#7c2d12" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</g></g></g>
+<g id="hands"><ellipse cx="300" cy="264" rx="14" ry="10" fill="#f0c6ad" stroke="#d9a587" stroke-width="1.5"/><use href="#heart" transform="translate(300 264) scale(.6)" fill="#fb7185"/></g>
+</g>
+<g id="props"><g class="umb"><path d="M170,76 Q300,-34 430,76 Q395,58 365,76 Q335,58 300,76 Q265,58 235,76 Q205,58 170,76Z" fill="#f43f5e"/><path d="M300,76 Q252,30 224,72 M300,76 Q348,30 376,72" stroke="#fb7185" stroke-width="2" fill="none"/><path d="M300,22 V210 Q300,222 289,218" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g class="pk"><path d="M170,338 L430,338 L460,374 L140,374Z" fill="#f43f5e"/><path d="M200,338 L190,374 M240,338 L236,374 M280,338 L282,374 M320,338 L328,374 M360,338 L374,374 M400,338 L420,374" stroke="#fff" stroke-width="10" opacity=".5"/><path d="M155,356 H445" stroke="#fff" stroke-width="8" opacity=".4"/><path d="M276,334 H324 L318,354 H282Z" fill="#b45309"/><path d="M282,334 Q300,306 318,334" stroke="#92400e" stroke-width="3" fill="none"/><circle cx="352" cy="350" r="6" fill="#ef4444"/><circle cx="368" cy="354" r="6" fill="#ef4444"/><circle cx="236" cy="352" r="5" fill="#fb7185"/></g>
+<g class="bn"><rect x="168" y="296" width="264" height="13" rx="4" fill="#d97706"/><rect x="168" y="296" width="264" height="4" rx="2" fill="#fbbf24" opacity=".6"/><rect x="186" y="309" width="10" height="36" fill="#92400e"/><rect x="404" y="309" width="10" height="36" fill="#92400e"/></g></g>
+<g id="rain"></g><g id="snow"></g><g id="fw"></g><rect id="wx" width="600" height="380"/>
+<g id="hp2"><use href="#heart" transform="translate(300 140) scale(5)" fill="#f43f5e"/></g>
+<rect id="tint" width="600" height="380" style="mix-blend-mode:multiply;pointer-events:none"/>
+<g id="flies"><circle class="fly" cx="90" cy="300" r="2.4"/><circle class="fly" cx="180" cy="230" r="2" style="animation-delay:1.5s"/><circle class="fly" cx="420" cy="290" r="2.4" style="animation-delay:.8s"/><circle class="fly" cx="520" cy="240" r="2" style="animation-delay:2.4s"/><circle class="fly" cx="60" cy="200" r="2" style="animation-delay:4s"/></g>
+<g id="big"><use href="#heart" transform="translate(300 90) scale(9)" fill="#f43f5e"/><text x="300" y="100" text-anchor="middle" font-family="Pacifico,cursive" font-size="30" fill="#fff">Te amo</text></g>
+<text class="bf">🦋</text><text class="bf" style="animation-delay:-7s;animation-direction:reverse">🦋</text>
+<g id="fx"></g>
+<rect id="flash" width="600" height="380"/>
+</svg>
+</div></div>
+<div id="sc">
+<h2>Acciones de amor</h2>
+<div class="bar" id="acts"></div>
+<h2>Juegos y sorpresas</h2>
+<div class="bar" id="acts2"></div>
+<h2>Ambiente y sorpresas</h2>
+<div class="bar" id="amb"><button id="sfx" class="on">🔊 Sonidos</button><button id="wbtn">🌦️ Clima</button><button id="cbtn">✏️ Mi carta</button><button id="time">🌅 Cambiar hora</button><button id="petals">🌸 Pétalos</button><button id="garden">🌷 Jardín de tulipanes</button><button id="bfly">🦋 Mariposas</button><button id="wish">🌠 Pedir un deseo</button><button id="love">💖 Te amo</button></div>
+<div class="foot"><span>Hecho con amor 💖</span><span>Corazones: <b id="count">0</b></span></div>
+</div>
+</main>
+<div id="lt"><div class="lc"><div class="lh">💌 Para Melisita</div><div id="ltx"></div><textarea id="lta" hidden></textarea><div class="lb"><button id="led">✏️ Editar</button><button id="lcl">Cerrar</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id),svg=$('scene'),fx=$('fx'),msg=$('msg'),cnt=$('count'),NS='http://www.w3.org/2000/svg';
+const rnd=(a,b)=>a+Math.random()*(b-a),pk=a=>a[Math.random()*a.length|0];
+const A={
+idle:{ic:'😊',l:'Normal',n:'Paseando tranquilos por el parque ☀️',e:'open',g:'smile',b:'smile'},
+cheek:{ic:'😚',l:'Beso en la mejilla',n:'Un besito dulce en la mejilla 😚',e:'happy',g:'smile',b:'kiss'},
+kiss:{ic:'💋',l:'Besar',n:'Un beso que detiene el tiempo 💋',e:'happy',g:'smile',b:'kiss'},
+hug:{ic:'🤗',l:'Abrazar',n:'Sus abrazos son su lugar favorito 🤗',e:'happy',g:'smile',b:'smile'},
+hold:{ic:'🤝',l:'De la mano',n:'Caminando de la mano 🤝',e:'open',g:'smile',b:'smile'},
+flower:{ic:'🌷',l:'Tulipanes',n:'Tulipanes para la más bonita 🌷',e:'shy',g:'smile',b:'smile'},
+selfie:{ic:'📸',l:'Selfie',n:'Sonríe, otro recuerdo para guardar 📸',e:'happy',g:'smile',b:'smile'},
+dance:{ic:'💃',l:'Bailar',n:'Bailando sin necesitar música 💃',e:'happy',g:'smile',b:'smile'},
+blush:{ic:'😳',l:'Sonrojarse',n:'Qué sonrojo tan tierno 😳',e:'shy',g:'shy',b:'shy'},
+laugh:{ic:'😄',l:'Reírse',n:'Contigo hasta reír es más bonito 😄',e:'happy',g:'laugh',b:'laugh'},
+jump:{ic:'🤩',l:'Saltar',n:'¡Tan felices que saltan! 🤩',e:'happy',g:'laugh',b:'laugh'},
+whisper:{ic:'🤫',l:'Susurrar',n:'Un secretito al oído 🤫',e:'shy',g:'shy',b:'shy'},
+tickle:{ic:'🤭',l:'Cosquillas',n:'¡Guerra de cosquillas! 🤭',e:'happy',g:'laugh',b:'laugh'},
+heartpose:{ic:'💗',l:'Corazón de manos',n:'Un corazón hecho con las manos 💗',e:'happy',g:'smile',b:'smile'}};
+const L={
+idle:{g:["¿Te gusta este parque?","Hoy el cielo está precioso","Me encantan los tulipanes de aquí 🌷","Gracias por traerme","Quiero quedarme así un rato","¿Escuchas los pajaritos?","Qué bonito día contigo","Mira esa mariposa 🦋","Me haces muy feliz","¿Y si compramos helado?","Prométeme más paseos así","Contigo el tiempo vuela"],
+b:["Cualquier lugar es bonito si estás tú","Te ves hermosa hoy","Me gusta verte sonreír","Después te compro tulipanes 🌷","¿Qué piensas, amor?","Este es mi plan favorito","Caminemos un poco más","Qué suerte tengo contigo","No quiero que acabe el día","Eres mi persona favorita","Hagamos esto más seguido","Mira cómo brilla el sol"]},
+cheek:{g:["Jiji, me da cosquillas","Qué tierno eres","Esa mejilla ya es tuya","Un besito más, ¿sí?","Ya me puse roja 😳"],b:["Tenía que darte un beso","Eres demasiado linda","Tu carita sonrojada, mi favorita","Besito de buenos días","Te quiero mucho, ¿sabías?"]},
+kiss:{g:["Mmm… no pares","Mi corazón va a mil","Te amo, tontito","El mejor beso del día","Se paró el mundo un segundo"],b:["Contigo todo es mágico","Eres mi lugar favorito","No me canso de ti","Te amo más que ayer","Un día sin ti no cuenta"]},
+hug:{g:["Tus abrazos curan todo","Quédate así un ratito más","Aquí me siento segura","Hueles rico, ¿lo sabías?","Eres mi lugar seguro"],b:["Aprietito de oso 🐻","No te suelto jamás","Siento tu corazoncito","Un abrazo de los de verdad","Contigo siempre estoy en casa"]},
+hold:{g:["Tu mano es calentita","Encajan perfecto, ¿ves?","No me sueltes, ¿sí?","Caminemos así siempre","Me gusta tomar tu mano"],b:["Mi mano es tuya","Juntos hasta el final","Qué suavecita tu mano","Contigo voy a donde sea","Te llevo de la mano al mundo"]},
+flower:{g:["¡Tulipanes! Mis favoritos 🌷","¿Te acordaste de ellos?","Qué detalle tan lindo","Me vas a hacer llorar","Los voy a cuidar mucho"],b:["Tulipanes para mi tulipán","Sé cuánto te gustan 🌷","Pensé en ti al verlos","Flores bonitas para alguien más bonita","Un ramito para tu sonrisa"]},
+selfie:{g:["¡Sale mi mejor ángulo!","Pon cara bonita","Una más, una más","Esta va de fondo de pantalla","¿Salimos bien?"],b:["Acércate más","¡Foto del recuerdo!","Qué par de guapos","Listo, otra para el álbum","Uno, dos… ¡tres!"]},
+dance:{g:["Mira cómo giro ♪","Sin música también bailamos","Sigue mi ritmo","Bailas muy bien","Esto es felicidad"],b:["Dame tu mano, princesa","¡Un, dos, tres!","Bailemos bajo el cielo","Qué bien te mueves","Que no pare la canción ♫"]},
+blush:{g:["No me mires así…","Me da pena, jiji","Ya me puse roja","¡Para, que me derrito!","Qué vergüenza, amor"],b:["Es que me sonrojas tú","Ay, se me sube el color","No sé dónde mirar","Qué nervios contigo","Me pones tonto, ¿sabes?"]},
+laugh:{g:["¡Jajaja, para ya!","Me duele la pancita","Eres muy gracioso","No puedo respirar jaja","Otra vez, otra vez"],b:["¡Qué risa tienes!","Me encanta cuando te ríes","Ya no puedo más","¡Jaja, te lo juro!","Tu risa es mi canción"]},
+jump:{g:["¡Wiiii!","¡Más alto, más alto!","Siento que floto","¡Soy feliz!","Saltemos otra vez"],b:["¡Vamos, un salto más!","¡Toquemos las nubes!","¡Yeeei!","Contigo no me canso","¡Arriba, mi amor!"]},
+whisper:{g:["Jiji, cuéntame más","Me da cosquillas en la oreja","¿En serio? ¡No!","Yo también te quiero","Guardaré tu secreto"],b:["Tengo un secreto…","Te quiero muchísimo","Shhh, solo para ti","Eres lo mejor de mi vida","Ven, que te cuento algo"]},
+tickle:{g:["¡Cosquillas no, jaja!","¡Para, para, jajaja!","Me rindo, me rindo","¡Esto es trampa!","Ya verás cuando te toque"],b:["¡Te atrapé!","A ver quién gana","Jaja, qué risa tienes","Una cosquillita más","No hay escapatoria"]},
+heartpose:{g:["Hacemos un corazón gigante","Mira, quedó perfecto","Nuestro corazoncito","Así de grande te quiero","Hecho con las dos manos"],b:["Un corazón para ti","Mitad tuyo, mitad mío","Así de grande es mi amor","¡Nos quedó hermoso!","Te lo regalo para siempre"]}};
+const colors=['#ec4899','#f43f5e','#fb7185','#f9a8d4'],miles={10:'💞 ¡Ya son 10 corazones!',25:'💘 25 corazones, se nota el cariño',50:'💝 50 corazones, ¡cuánto amor!',100:'💖 100 corazones, esto es amor del bueno'};
+let cur='idle',n=0,loop,tt,hid,mt,sp='g',ls='';const bag={};
+const lab=()=>msg.textContent=A[cur].n;
+function flash(t){msg.textContent=t;clearTimeout(mt);mt=setTimeout(lab,2800)}
+function heart(x,y,c){const g=document.createElementNS(NS,'g'),u=document.createElementNS(NS,'use');g.setAttribute('transform','translate('+x+' '+y+')');u.setAttribute('href','#heart');u.setAttribute('class','hp');u.setAttribute('fill',c||pk(colors));u.style.setProperty('--s',rnd(.7,1.6));u.style.setProperty('--r',rnd(-20,20)+'deg');u.addEventListener('animationend',()=>g.remove());g.appendChild(u);fx.appendChild(g);cnt.textContent=++n;if(miles[n])flash(miles[n])}
+function puff(x,y,ch,o={}){const t=document.createElementNS(NS,'text');t.textContent=ch;t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','middle');t.setAttribute('fill','#be185d');t.setAttribute('class','pt');t.style.fontSize=(o.s||18)+'px';t.style.setProperty('--dx',(o.dx??rnd(-25,25))+'px');t.style.setProperty('--dy',(o.dy??-90)+'px');t.style.setProperty('--r',rnd(-25,25)+'deg');t.style.setProperty('--d',(o.d||2.2)+'s');t.addEventListener('animationend',()=>t.remove());fx.appendChild(t)}
+function burst(x,y,k){for(let i=0;i<k;i++)setTimeout(()=>heart(x+rnd(-40,40),y+rnd(-20,20)),i*70)}
+const E={
+cheek:()=>{heart(rnd(200,240),rnd(135,165),'#f472b6');puff(rnd(190,250),130,'💕',{s:16})},
+kiss:()=>{heart(rnd(285,315),150);heart(rnd(285,315),160,'#f43f5e');puff(300,135,'💋',{s:20})},
+hug:()=>{heart(rnd(215,255),175);heart(rnd(345,385),175);puff(300,150,'💞',{s:20,dy:-110})},
+hold:()=>{puff(rnd(285,315),255,'✨',{s:16,dy:-50});heart(300,252,'#facc15')},
+flower:()=>{puff(rnd(180,420),30,'🌷',{s:20,dy:210,dx:rnd(-30,30),d:3.4});heart(rnd(260,340),170)},
+selfie:()=>puff(rnd(170,430),rnd(120,200),'✨',{s:18,dy:-30}),
+dance:()=>puff(pk([190,410,300]),rnd(150,230),pk(['♪','♫','🎶']),{s:22,dy:-100}),
+blush:()=>{puff(rnd(200,260),120,'🌸',{s:15,dy:-50});heart(rnd(330,390),125,'#fda4af')},
+laugh:()=>puff(pk([210,380]),130,pk(['jaja','😂','ja!']),{s:15,dy:-70}),
+jump:()=>puff(rnd(150,450),20,pk(['🎉','⭐','🎊','✨']),{s:18,dy:260,dx:rnd(-40,40),d:3}),
+whisper:()=>{puff(rnd(240,330),120,'🤫',{s:18,dy:-50});heart(rnd(195,215),150,'#fda4af')},
+tickle:()=>puff(pk([230,370]),135,pk(['😆','jaja','🤭']),{s:16,dy:-70}),
+heartpose:()=>{heart(rnd(270,330),rnd(100,130));heart(rnd(270,330),rnd(100,130));puff(300,100,'💖',{s:20,dy:-60})}};
+const EI={hold:900,flower:700,selfie:500,dance:420,laugh:380,jump:300,heartpose:600};
+Object.assign(A,{
+wave:{ic:'👋',l:'Saludar',n:'Saludando a todo el parque 👋',e:'happy',g:'smile',b:'smile',p:1},
+bow:{ic:'🎩',l:'Reverencia',n:'Un caballero con su reina 🎩',e:'shy',g:'shy',b:'smile',p:1},
+cuddle:{ic:'😴',l:'Acurrucarse',n:'Acurrucados, con sueñito 😴',e:'happy',g:'smile',b:'smile',p:1},
+gift:{ic:'🎁',l:'Sorpresa',n:'¡Una sorpresa con mucho cariño! 🎁',e:'shy',g:'smile',b:'smile',p:1},
+letter:{ic:'💌',l:'Carta de amor',n:'Una carta escrita con el corazón 💌',e:'shy',g:'smile',b:'smile',p:1},
+chase:{ic:'🏃',l:'Atrápame',n:'¡Atrápame si puedes! 🏃',e:'happy',g:'laugh',b:'laugh',p:1},
+twirl:{ic:'🌀',l:'Giro de baile',n:'Dando vueltas de la mano 🌀',e:'happy',g:'laugh',b:'smile',p:1},
+stargaze:{ic:'🌠',l:'Mirar estrellas',n:'Contando estrellas juntos 🌠',e:'open',g:'smile',b:'smile',p:1},
+cheers:{ic:'🥤',l:'Brindis',n:'¡Brindis por ellos dos! 🥤',e:'happy',g:'smile',b:'smile',p:1},
+pet:{ic:'🥰',l:'Caricia',n:'Mimitos y caricias 🥰',e:'happy',g:'smile',b:'smile',p:1}});
+Object.assign(E,{
+wave:()=>puff(pk([150,450]),rnd(120,180),pk(['👋','✨','💖']),{s:20,dy:-60}),
+bow:()=>{puff(rnd(250,350),130,'✨',{s:18,dy:-50});heart(rnd(200,260),140,'#f9a8d4')},
+cuddle:()=>{puff(rnd(270,330),135,pk(['z','Z','💤']),{s:pk([16,20]),dy:-70,dx:30});heart(rnd(260,340),160,'#fda4af')},
+gift:()=>puff(rnd(180,420),30,pk(['🎁','🎉','✨','🎈']),{s:20,dy:230,dx:rnd(-30,30),d:3.2}),
+letter:()=>{puff(rnd(260,340),150,'💌',{s:20,dy:-70});heart(rnd(200,400),170)},
+chase:()=>{puff(rnd(150,420),300,'💨',{s:18,dx:40,dy:-15});puff(pk([200,360]),130,pk(['😂','jaja','¡corre!']),{s:15,dy:-60})},
+twirl:()=>puff(rnd(180,320),rnd(150,260),pk(['✨','💫','🌸']),{s:18,dy:-60}),
+stargaze:()=>{puff(rnd(60,540),20,pk(['⭐','🌠','✨']),{s:18,dy:220,dx:-60,d:3});heart(rnd(260,340),170,'#fde68a')},
+cheers:()=>{puff(300,215,pk(['✨','🥤','🎉']),{s:20,dy:-60});heart(rnd(270,330),190)},
+pet:()=>{heart(rnd(225,265),rnd(80,110),'#fda4af');puff(rnd(230,270),95,'🥰',{s:16,dy:-50})}});
+Object.assign(EI,{wave:700,cuddle:900,gift:420,chase:450,twirl:400,stargaze:420,cheers:800,pet:700});
+const add=(k,g,b)=>{const o=L[k]||(L[k]={g:[],b:[]});o.g.push(...g.split('|'));o.b.push(...b.split('|'))};
+add('idle',"¿Me cuentas algo bonito?|Me encanta cómo huele el pasto|Hoy me siento muy afortunada|¿Sabes qué quiero hacer?|Quiero mil tardes como esta|Se me antoja un helado|Qué linda es la brisa|¿Tomamos una foto luego?|Me gusta que me escuches|Siempre me haces reír|Aquí me siento en paz|Mira cuántas florecitas|Te noto muy contento|Nunca me aburro contigo|¿Cómo sabes siempre qué decir?|Hoy está perfecto, ¿verdad?|Guardemos este día|Dime algo que me haga sonreír|Camina más despacito|Soy muy feliz contigo","¿En qué piensas, hermosa?|Me encanta tu risa|Hoy tienes un brillo especial|Contigo no necesito más|Cada día me enamoras más|Te mereces el mundo|Qué orgulloso estoy de ti|¿Quieres que te cargue? Jaja|Voy a guardar este momento|Me gusta cuando me miras así|Qué bien huele a primavera|Eres lo mejor que me pasó|Prometo cuidarte siempre|No cambiaría este momento|Eres mi mejor aventura|Qué bonito es el parque contigo|Cuando sonríes, todo mejora|Me haces mejor persona|Tu mano y la mía, ya ves|Gracias por existir");
+add('cheek',"Me haces sonreír sin querer|Tus labios son suavecitos|Se me aceleró el corazón|Ay, qué ternura de beso|Guarda otro para después|Siento mariposas|Me dejaste colorada","Una mejilla tan suavecita|Era un beso de prueba, jaja|Me nace besarte|Eres mi debilidad|Te lo debía desde ayer|Tu perfume me encanta|Otro besito para la colección");
+add('kiss',"Mis piernas son gelatina|Eres un romántico|Cierra los ojos, tonto|Esto se siente a gloria|Quiero este momento infinito|Besas increíble, amor|Se me olvidó mi nombre","Eres mi sueño hecho realidad|Mi corazón se desbocó|Qué dulce eres, mi vida|Otro y ya, lo prometo|Todo desaparece contigo|Te elegiría mil veces|Eres mi todo");
+add('hug',"Me haces sentir en casa|Tu abrazo es mi calma|Sigue apretando, así|Me siento chiquitita|Contigo no hay miedo|Qué fuerte me abrazas|Aquí es mi lugar","Eres mi persona favorita|Aquí cabes perfecta|Te protejo de todo|Tu cabello huele a flores|Ni el viento nos separa|Quédate todo el día|Abrazar es mi pasatiempo");
+add('hold',"Nuestras manos hablan solas|Me gusta ir contigo así|Siento tu calor|Nunca quiero soltarte|Qué fuerte me sujetas|Vamos juntos a donde sea|Tu mano es mi lugar","Te sostengo siempre|Qué chiquita es tu mano|Camino sin miedo contigo|Mano con mano, vida mía|Soy tu compañero de ruta|Me da paz tu mano|No te suelto ni en sueños");
+add('flower',"¡Qué colores tan lindos!|Huelen increíble|Tulipanes rosados, mis favoritos|Los pondré en mi ventana|Me encanta que lo recuerdes|Siento que me sonrojo|Eres un amor de persona","Tulipanes para mi cielo|Los escogí uno por uno|Hermosas flores para ti|Rojo por mi amor, rosa por tu dulzura|Tú las haces ver más lindas|Cada tulipán es un te quiero|Prometo regalarte más");
+add('selfie',"Acércate un poquito más|Sonríe con todos los dientes|Esta salió preciosa|Dame mi mejor lado|¡Otra con cara chistosa!|Qué guapo sales|Mándamela ya","Aguanta, que enfoque|Una de besito, ¿sí?|¡Mira el pajarito!|Quedó perfecta, mi vida|Con esa sonrisa, ¿quién no?|Tres, dos, uno…|Esta va al álbum de oro");
+add('dance',"Mueve esos pies, bailarín|Siento el ritmo en el corazón|¡Giro y vuelta!|Qué bien te mueves, amor|Bailemos hasta el atardecer|La música eres tú|No me sueltes en el baile","A bailar, mi reina|Un pasito a la izquierda|Tú pones el ritmo|¡Vuelta para allá!|Sin zapatos bailaría igual|Qué ligera te mueves|Bailemos siempre así");
+add('blush',"Me miras y me derrito|Se me subió el color|Qué penita, jiji|Ay, no me hables así|Estoy como tomate|Eres un pícaro|Se nota que me gustas","No me hagas ruborizarme|Qué cosas dices, mi vida|Me pones nervioso, jaja|Me quedé sin palabras|Mira cómo me pones|Ay, tierra, trágame|Es tu culpa, bonita");
+add('laugh',"Me duele la cara de reír|¡Eres un payaso, amor!|Jajaja, no puedo más|Qué ocurrencias tienes|Cuéntame otro chiste|Se me salieron las lágrimas|Contigo todo es risa","Me encanta verte reír|Tu risa vale oro|¡Jaja, mira tu cara!|Sigamos riendo|No pares, que me contagias|Eres mi risa favorita|¡Qué día tan divertido!");
+add('jump',"¡Estoy feliz, feliz, feliz!|Parece que volamos|¡Otra vez, otra vez!|¡Hoy todo es genial!|Salta conmigo, amor|¡Wooow, qué energía!|¡Más alto todavía!","¡Uno, dos, tres, salta!|¡Casi toco el árbol!|Mira qué alto llego|¡Contigo me siento ligero!|¡Vamos por otro salto!|¡Hoy no hay quien nos pare!|¡Estoy muy feliz, amor!");
+add('whisper',"Me hiciste cosquillas, jiji|¿Eso dijiste de verdad?|Dímelo otra vez|Me encanta cómo susurras|Es nuestro secretito|Siento mariposas|Yo también, ¿sabes?","Shhh, que nadie escuche|Te lo digo bajito: te amo|Es un secreto entre los dos|Acércate más, cerquita|Solo tú lo puedes saber|Susurro porque me da pena|Eres mi secreto favorito");
+add('tickle',"¡Piedad, por favor!|¡No, ahí no, jajaja!|Me caigo de la risa|Te voy a vengar, ya verás|¡Tregua, tregua!|¡Basta, jaja, basta!|Ay, me falta el aire","Ataque de cosquillas 🤭|¡Qué ricas cosquillas te hago!|Te tengo acorralada|¡No te escapas!|Me encanta oírte reír|Una más y paramos|Soy el rey de las cosquillas");
+add('heartpose',"Mira, ¡un corazón perfecto!|Qué grande nos quedó|Así te quiero, enorme|Nuestro corazón juntos|Hacemos buen equipo|Me encanta hacerlo contigo|Un corazón solo para ti","Nuestro corazón gigante|Mi corazón y el tuyo, unidos|Te lo dibujo en el aire|Yo pongo la mitad, tú la otra|Quedó divino|Esto es amor del bueno|Mira cuánto te quiero");
+add('wave',"¡Holaaa! 👋|¡Hola, mundo bonito!|Saluda a todos, amor|¡Qué lindo día para saludar!|¡Hola, pajaritos!|Agítala más fuerte|¡Adiós, nubes! Jaja|Aquí estamos, ¡hola!|Saludando con cariño|¡Buenos días, parque!","¡Hola, hola! 👋|Saludemos juntos|Hola, ardillitas|¡Qué bonito es todo!|Mira cuánta gente linda|Un saludo para el sol|¡Aquí estamos, mundo!|Hola, árbol grandote|Saluda como reina|¡Hola, felicidad!");
+add('bow',"Ay, qué caballero|Me va a dar pena, jiji|Gracias, mi príncipe|¿Y esa reverencia?|Qué elegante te ves|Acepto, mi caballero|Me tratas como reina|Jiji, levántate ya|Qué detalle tan galante|Me derrito contigo","Para usted, mi reina|Es un honor, señorita|¿Me concede un paseo?|A sus órdenes, princesa|Permítame acompañarla|Mi dama preciosa|Hoy sirvo a la reina|¿Bailamos, mi lady?|Usted manda, hermosa|Un caballero siempre cumple");
+add('cuddle',"Qué calentito estás|Me da sueñito aquí|Quédate así, ¿sí?|Escucho tu corazón|Eres mi almohada favorita|Cinco minutitos más|Me siento tan tranquila|Contigo me relajo|Abrázame un poco más|Zzz… jiji","Duerme en mis brazos|Descansa, mi amor|Así estoy en paz|No me muevo, lo prometo|Tu cabello huele rico|Eres mi hogar|Qué paz contigo|Shhh, cierra los ojitos|Todo está bien aquí|Aquí me quedo siempre");
+add('gift',"¡¿Para mí?!|Ay, ¡qué emoción!|¿Lo abro ya?|No tenías que hacerlo|Me encantan las sorpresas|¡Gracias, gracias!|Pensaste en mí otra vez|¿Qué será? ¡Dime!|Me hiciste el día|Eres el mejor","Sorpresa, mi vida 🎁|Lo hice con cariño|Espero que te guste|Ábrelo despacito|Pensé en tu sonrisa|Ya sé que te encantará|Es pequeñito pero sincero|Cierra los ojos y ábrelo|Lo vi y pensé en ti|Para que sonrías más");
+add('letter',"Una carta… ¡qué romántico!|Voy a leerla mil veces|Me tiembla la voz|Qué bonita letra tienes|Esta la guardo para siempre|Ya me sonrojé leyendo|¿La escribiste tú?|Nadie había hecho esto|Me hiciste llorar un poquito|Te respondo con otra carta","Escribí lo que siento 💌|Léela cuando me extrañes|Cada palabra es verdad|Me costó empezar, jiji|Es corta pero sincera|Va con todo mi cariño|Tú inspiras cada línea|Tengo mil más guardadas|No me hagas leerla en voz alta|Con amor, para ti");
+add('chase',"¡No me atrapas!|¡Corre, corre, corre!|¡Jajaja, soy más rápida!|¡Casi me alcanzas!|¡Ayyy, ya vienes!|¡Atrápame si puedes!|Mis tenis son turbo|¡Ni lo sueñes!|¡Voy volando!|¡Me rindo, jaja!","¡Te voy a atrapar!|¡Espérame, amor!|¡Aquí voy!|No escaparás de mí|¡Qué rápida eres!|¡Corre que te alcanzo!|Ya casi, ya casi|¡Te tengo!… no, jaja|Me falta el aire, jaja|¡Esta carrera la gano yo!");
+add('twirl',"¡Wiiii, doy vueltas!|Qué mareo tan lindo|Sostenme fuerte|Mira cómo giro|¡Soy una bailarina!|Otra vuelta, otra vuelta|Me siento en una película|Gira conmigo|Todo da vueltas, jaja|¡Qué divertido!","Así, con cuidado|Un giro más, mi reina|¡Qué bien lo haces!|Te tengo de la mano|Me encanta verte girar|Sigue, sigue 💃|Eres una artista|Despacito, que te mareas|¡Bravo, bravo!|Brillas más que el sol");
+add('stargaze',"Mira esa estrella ✨|Pide un deseo|Hay muchísimas hoy|Esa parece un corazón|Me encanta el cielo contigo|¿Ya pediste tu deseo?|Se ven tan cerquita|Qué infinito es todo|Quiero quedarme aquí|Mi deseo ya se cumplió","Esa brilla como tú|Las contamos juntos|Mi deseo eres tú|Mira, ¡una fugaz!|El cielo se hizo para ti|Tengo millones de razones|Somos pequeñitos y felices|¿Ves la más brillante?|Qué noche perfecta|Contigo hasta el cielo es más bonito");
+add('cheers',"¡Salud por nosotros!|Brindemos por hoy|Por muchos momentos más|¡Chin chin con jugo!|Por nuestro amor|¡Por los tulipanes! 🌷|Salud, mi amor|¡Por la felicidad!|Qué rico, ¿no?|Por un día perfecto","¡Salud, mi princesa!|Por ti, siempre|Brindo por tu sonrisa|¡Chinchín!|Por lo que viene, juntos|¡Por nosotros dos!|Que nunca falten abrazos|Por este momento|¡A tu salud, hermosa!|Por todo lo bonito");
+add('pet',"Qué rico se siente|Me encanta tu cariño|Jiji, me despeinas|Hazlo otra vez|Me derrito, amor|Qué suavecito|Tus manos son mágicas|No pares, ¿sí?|Me haces sentir tan querida|Esto es ternura pura","Tu cabello es suavecito|Eres tan linda|Déjame consentirte|Mi niña hermosa|Quiero cuidarte siempre|Tienes la mejor sonrisa|Cada día te quiero más|Qué cara tan dulce|Mi cosita bonita|Mimitos del día");
+const D={
+idle:[["b:¿Sabes qué es lo mejor de hoy?","g:¿Qué?","b:Estar aquí contigo","g:Ay, qué cursi… me encanta"],["g:¿Me prometes algo?","b:Lo que quieras","g:Que siempre vendremos aquí","b:Prometido, mi amor"],["b:Mira esa nube, parece un corazón","g:¡Es verdad! Qué bonita","b:Como tú","g:Ya, que me sonrojo"],["g:¿Cuál fue tu momento favorito conmigo?","b:Todos, pero hoy gana este","g:¿Por qué?","b:Porque sigues aquí"],["b:¿Tienes hambre?","g:Un poquito… ¿y tú?","b:Te invito algo rico","g:Pero que sea helado 🍦"],["g:Hay tulipanes por todos lados 🌷","b:¿Cuál te gusta más?","g:El rosado, ¿y a ti?","b:El que tú me regales"],["b:Si pudiera pausar el tiempo…","g:¿Qué harías?","b:Dejaría este instante","g:Yo también, amor"],["g:Te quiero mucho, ¿sabías?","b:Y yo a ti, muchísimo","g:¿Cuánto es muchísimo?","b:Hasta la luna y de regreso"],["b:¿Escuchas eso?","g:¿Los pajaritos?","b:Cantan por nosotros","g:Qué tierno eres 🥰"],["g:¿Qué soñaste anoche?","b:Que paseábamos justo así","g:¡Qué casualidad!","b:No fue casualidad 😉"],["b:Oye, tienes una hoja en el cabello","g:¿Dónde? ¿Ya me la quitaste?","b:Listo, pero me la quedo","g:Jaja, qué bobo"],["g:¿Y si hacemos esto cada domingo?","b:Trato hecho","g:¿Con helado incluido?","b:Con helado y abrazos"],["b:Cierra los ojos un segundo","g:¿Para qué?","b:Para que sientas la brisa","g:Mmm… qué rico se siente"],["g:Me da miedo que se acabe este día","b:Mañana hacemos otro igual","g:¿Lo prometes?","b:Lo prometo 💖"]],
+kiss:[["g:¿Sabes qué pienso?","b:Dime","g:Que eres mi mejor beso","b:Y tú, mi mejor día"]],
+hug:[["b:¿Estás bien?","g:Mejor que nunca, aquí contigo","b:Entonces no te suelto","g:Perfecto, así me gusta"]],
+flower:[["b:Sé que te gustan los tulipanes","g:¿Los recordaste?","b:Cada color me recordó a ti","g:Ay, qué amor, gracias 🌷"]],
+selfie:[["g:¿Listo? Sonríe","b:Siempre sonrío contigo","g:Ay, tonto, salió borrosa","b:Otra vez, que quede perfecta"]],
+dance:[["b:¿Me concedes este baile?","g:Con mucho gusto","b:Prometo no pisarte","g:Jaja, ya me pisaste"]],
+cheers:[["b:Brindemos por nosotros","g:¿Y por qué más?","b:Por los tulipanes y los helados","g:¡Salud! 🥤"]],
+stargaze:[["g:¿Cuál es tu estrella favorita?","b:La que tengo al lado","g:Qué bobo","b:Pero sincero"],["b:Mira, una fugaz","g:¡Pide un deseo!","b:Ya lo pedí","g:Yo también, y es el mismo"]],
+cuddle:[["g:Tengo sueñito","b:Duerme, yo te cuido","g:¿Me despiertas en cinco minutos?","b:Mejor en cinco años"]],
+chase:[["b:¡Voy a atraparte!","g:¡Inténtalo, tortuga!","b:¿Tortuga? ¡Ahora sí!","g:¡Ayyy, ya vienes!"]],
+gift:[["b:Cierra los ojos","g:¿Ya?","b:Ahora ábrelos","g:¡Ay, qué lindo! Gracias 🎁"]],
+pet:[["b:Tienes el cabello suavecito","g:Es el champú","b:No, eres tú","g:Qué cosas dices, mi cielo"]],
+letter:[["g:Releí tu carta cinco veces","b:¿Solo cinco?","g:Y ya me la sé de memoria","b:Entonces escribiré otra"]],
+twirl:[["g:¡Sostenme, que me mareo!","b:Te tengo, no pasa nada","g:Otra vuelta más","b:Las que quieras, mi vida"]],
+wave:[["g:¿A quién saludamos?","b:A todo el parque","g:Jaja, qué loco","b:Loco por ti"]],
+bow:[["b:Permítame ofrecerle mi brazo","g:Será un placer, caballero","b:Hoy usted es la reina","g:Y tú, mi rey"]]};
+const S={letter:["b:Te escribí algo, ábrela","g:¿Una carta? Ay, voy a llorar","b:Léela despacio, ¿sí?","g:Dice que soy tu persona favorita","b:Porque lo eres, mi vida","g:Yo también te escribiré una","b:Ya quiero leerla 💌"]};
+const par=d=>d.map(x=>[x[0],x.slice(2)]),db={};let q=[];
+function pickD(k){const p=D[k];if(!db[k]||!db[k].length)db[k]=p.map((_,i)=>i).sort(()=>Math.random()-.5);return par(p[db[k].pop()])}
+function line(k,s){const key=k+s,p=L[k][s];if(!bag[key]||!bag[key].length)bag[key]=p.map((_,i)=>i).sort(()=>Math.random()-.5);let i=bag[key].pop();if(p[i]===ls&&bag[key].length)i=bag[key].pop();return p[i]}
+function speak(w,t){ls=t;const el=$(w==='g'?'bg':'bb');$(w==='g'?'bb':'bg').classList.remove('show');el.classList.remove('show');void el.offsetWidth;el.textContent=t;el.classList.add('show');clearTimeout(hid);hid=setTimeout(()=>el.classList.remove('show'),3800)}
+function talk(){clearTimeout(tt);let w,t,gap=rnd(4600,7200);if(!q.length&&D[cur]&&Math.random()<.4)q=pickD(cur);if(q.length){[w,t]=q.shift();sp=w;gap=rnd(3400,4200)}else{sp=Math.random()<.8?(sp==='g'?'b':'g'):sp;w=sp;t=line(cur,sp)}speak(w,t);tt=setTimeout(talk,gap)}
+function set(a){cur=a;const d=A[a];svg.setAttribute('class',[...svg.classList].filter(c=>!/^(state|eyes|gm|bm)-/.test(c)).join(' ')+' state-'+a+' eyes-'+d.e+' gm-'+d.g+' bm-'+d.b);
+document.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',b.dataset.a===a));lab();clearInterval(loop);
+if(E[a])loop=setInterval(E[a],EI[a]||650);
+clearTimeout(tt);$('bg').classList.remove('show');$('bb').classList.remove('show');tt=setTimeout(talk,500);
+if(a==='selfie')setTimeout(()=>{if(cur!=='selfie')return;svg.classList.add('snap');burst(300,170,6);flash('📸 ¡Foto guardada en el corazón!');setTimeout(()=>svg.classList.remove('snap'),800)},1300)}
+const acts=$('acts'),acts2=$('acts2');Object.keys(A).filter(k=>k!=='idle').concat('idle').forEach(k=>{const b=document.createElement('button');b.dataset.a=k;b.textContent=A[k].ic+' '+A[k].l;(A[k].p?acts2:acts).appendChild(b)});
+[acts,acts2].forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)set(b.dataset.a)}));
+const themes=['t-day','t-sunset','t-night'],names=['Un día soleado para pasear juntos ☀️','El atardecer, el momento más romántico 🌅','Noche de luciérnagas y estrellas ✨'];let ti=0;
+$('time').onclick=()=>{svg.classList.remove(themes[ti]);ti=(ti+1)%3;svg.classList.add(themes[ti]);flash(names[ti])};
+$('petals').onclick=()=>{flash('Una lluvia de pétalos solo para ustedes 🌸');for(let i=0;i<14;i++)setTimeout(()=>puff(rnd(20,580),10,'🌸',{s:15,dy:350,dx:rnd(20,80),d:rnd(4,6)}),i*180)};
+$('bfly').onclick=()=>{flash('Las mariposas también quieren celebrar 🦋');for(let i=0;i<7;i++)setTimeout(()=>puff(rnd(0,200),rnd(240,300),'🦋',{s:18,dx:rnd(300,500),dy:rnd(-160,-60),d:rnd(5,8)}),i*350)};
+$('wish').onclick=()=>{svg.classList.remove('wish');void svg.getBoundingClientRect();svg.classList.add('wish');flash('🌠 Pide un deseo… ya sabes cuál es');setTimeout(()=>burst(300,120,8),900)};
+$('love').onclick=()=>{svg.classList.remove('bigon');void svg.getBoundingClientRect();svg.classList.add('bigon');flash('Te amo 💖');burst(300,130,16)};
+const gd=$('gd'),tc=['#f43f5e','#f472b6','#facc15','#fb7185','#fb923c'];
+$('garden').onclick=()=>{flash('Un jardín de tulipanes para ella 🌷');for(let i=0;i<8;i++)setTimeout(()=>{const g=document.createElementNS(NS,'g'),u=document.createElementNS(NS,'use');g.setAttribute('transform','translate('+rnd(20,580)+' '+rnd(305,372)+') scale(1.2)');u.setAttribute('href','#tg');u.setAttribute('class','grow');u.style.color=pk(tc);g.appendChild(u);gd.appendChild(g);if(gd.children.length>26)gd.firstChild.remove();heart(rnd(40,560),rnd(250,300),'#f9a8d4')},i*160)};
+$('stage').addEventListener('pointerdown',e=>{const r=svg.getBoundingClientRect(),k=600/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k,w=e.target.closest('#girl-group,#boy-group');
+if(w){const g=w.id[0]==='g',c=g?'pk-g':'pk-b';svg.classList.add(c);clearTimeout(pk.t);pk.t=setTimeout(()=>svg.classList.remove('pk-g','pk-b'),1200);speak(g?'g':'b',line(g?'blush':'cheek',g?'g':'b'))}
+for(let i=0;i<3;i++)setTimeout(()=>heart(x+rnd(-20,20),y+rnd(-10,10)),i*110)});
+const _s=set;set=function(a){q=[];if(a==='stargaze'&&ti!==2){svg.classList.remove(themes[ti]);ti=2;svg.classList.add(themes[2])}if(a==='letter')q=par(S.letter);_s(a)};
+set('idle');
+</script>
+<script>
+(()=>{
+let ac,mg,sg,nb,mOn=true,sOn=true,lp,nextT=0,stp=0,lastH=0,ds=0;
+const nf=m=>440*2**((m-69)/12),PE=[72,74,76,79,81,84],rd=a=>a[Math.random()*a.length|0],ok=()=>ac&&sOn;
+function tone(f,t,d,ty,v,dst,f2,a){const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+Math.max(0,t);o.type=ty||'sine';o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(v||.15,s+(a||.012));g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(dst||sg);o.start(s);o.stop(s+d+.05)}
+function nz(t,d,v,f,q,ty,f2){const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain(),st=ac.currentTime+t;s.buffer=nb;s.loop=true;b.type=ty||'bandpass';b.frequency.setValueAtTime(f,st);if(f2)b.frequency.exponentialRampToValueAtTime(f2,st+d);b.Q.value=q||1;g.gain.setValueAtTime(.0001,st);g.gain.linearRampToValueAtTime(v,st+Math.min(.03,d/3));g.gain.exponentialRampToValueAtTime(.0001,st+d);s.connect(b);b.connect(g);g.connect(sg);s.start(st);s.stop(st+d+.05)}
+const X={
+smooch:()=>{tone(500,0,.08,'sine',.22,0,1100);tone(1100,.08,.1,'sine',.18,0,420);nz(.17,.05,.25,2500,2)},
+chime:(n)=>(n||[76,79,83,88]).forEach((m,i)=>tone(nf(m),i*.09,.9,'sine',.12)),
+pad:(c,d)=>c.forEach(m=>tone(nf(m),0,d||1.8,'triangle',.07,0,0,.5)),
+harp:()=>[72,76,79,84,88,91].forEach((m,i)=>tone(nf(m),i*.07,.7,'triangle',.12)),
+giggle:()=>{for(let i=0;i<4;i++)tone(600+Math.random()*150,i*.09,.07,'square',.035,0,900+Math.random()*200)},
+boing:()=>{tone(150,0,.2,'sine',.25,0,650);tone(650,.2,.25,'sine',.2,0,200)},
+breath:()=>nz(0,1.1,.14,2500,.6,'bandpass',1800),
+beat:()=>{tone(70,0,.15,'sine',.4,0,40);tone(60,.2,.18,'sine',.3,0,35)},
+whoosh:()=>nz(0,.5,.2,400,1.2,'bandpass',2500),
+step:()=>nz(0,.07,.4,250,1,'lowpass'),
+clink:()=>{tone(2200,0,.5,'sine',.14);tone(3300,0,.4,'sine',.08);tone(2600,.02,.4,'sine',.06)},
+twink:()=>{const m=rd([84,88,91,93,96]);tone(nf(m),0,.8,'sine',.1);tone(nf(m+12),.05,.5,'sine',.04)},
+crinkle:()=>{for(let i=0;i<7;i++)nz(i*.05,.04,.18,rd([3500,5000,6500]),2)},
+swirl:()=>{for(let i=0;i<7;i++)tone(nf(67+i*2),i*.06,.22,'triangle',.08)},
+tada:()=>[72,76,79,84].forEach((m,i)=>tone(nf(m),i*.1,i>2?1:.25,'triangle',.12)),
+note:()=>tone(nf(rd(PE)),0,.5,'triangle',.1),
+purr:()=>tone(95,0,1.3,'sawtooth',.045,0,75,.25),
+fan:()=>[67,72,76,79].forEach((m,i)=>tone(nf(m),i*.13,i>2?.7:.2,'triangle',.12)),
+lull:()=>tone(nf(rd([60,64,67,72])),0,1.4,'sine',.06),
+dnc:()=>tone(nf([72,74,76,79,76,74,72,69][ds++%8]),0,.3,'triangle',.12),
+pop:()=>{const f=nf(rd(PE)+12);tone(f,0,.14,'sine',.07,0,f*1.5)},
+drip:()=>tone(1800+Math.random()*600,0,.05,'sine',.05,0,900),
+bang:()=>{nz(0,.25,.3,300,1,'lowpass',80);for(let i=0;i<5;i++)tone(nf(rd(PE)+12),.12+i*.06,.5,'sine',.06)}};
+Object.assign(X,{rev:()=>{tone(70,0,.9,'sawtooth',.09,0,190);tone(140,0,.9,'square',.03,0,380);nz(0,.9,.1,200,.8,'lowpass',900)},putt:()=>{tone(60+Math.random()*8,0,.14,'sawtooth',.07,0,46);nz(0,.1,.1,180,1,'lowpass')},honk:()=>{tone(520,0,.2,'square',.06);tone(660,0,.2,'square',.05)}});
+const run=f=>typeof f==='string'?X[f]():f();
+const AC={
+cheek:{on:'smooch'},
+kiss:{on:()=>{X.smooch();X.chime([72,76,79])}},
+hug:{on:()=>X.pad([60,64,67,72],2),lp:[1100,'beat']},
+hold:{on:()=>{tone(nf(72),0,.5,'triangle',.1);tone(nf(79),.15,.6,'triangle',.1)},lp:[1800,'twink']},
+flower:{on:'harp',lp:[1400,'pop']},
+selfie:{on:()=>[0,.4,.8].forEach(t=>tone(880,t,.1,'square',.05))},
+dance:{lp:[420,'dnc']},
+blush:{on:()=>tone(520,0,.3,'sine',.15,0,820),lp:[1300,'twink']},
+laugh:{on:'giggle',lp:[760,'giggle']},
+jump:{on:'boing',lp:[950,'boing']},
+whisper:{on:'breath',lp:[2000,'breath']},
+tickle:{on:'giggle',lp:[360,'giggle']},
+heartpose:{on:()=>X.chime(),lp:[1000,'beat']},
+wave:{on:'whoosh',lp:[600,'note']},
+bow:{on:'fan'},
+cuddle:{on:()=>X.pad([57,60,64],2.5),lp:[2400,'lull']},
+gift:{on:()=>{X.crinkle();setTimeout(()=>ok()&&X.tada(),500)},lp:[420,'pop']},
+letter:{on:'crinkle',lp:[1800,'crinkle']},
+chase:{lp:[300,'step']},
+twirl:{on:'swirl',lp:[1600,'swirl']},
+stargaze:{on:'twink',lp:[900,'twink']},
+cheers:{on:'clink',lp:[1200,'clink']},
+pet:{on:'purr',lp:[1200,'note']},
+icecream:{on:()=>{tone(900,0,.08,'sine',.12,0,500);tone(900,.18,.08,'sine',.12,0,500)},lp:[900,'pop']},
+umbrella:{on:()=>{nz(0,.12,.4,1200,1);X.chime([76,81])},lp:[1500,'drip']},
+picnic:{on:()=>X.chime([72,76,79]),lp:[1600,'note']},
+bench:{on:()=>X.pad([60,64,67],1.8),lp:[2200,'lull']},
+moto:{on:'rev',lp:[190,'putt']},
+propose:{on:()=>{X.fan();setTimeout(()=>ok()&&X.chime([84,88,91,96]),700)},lp:[700,'bang']}};
+const TH=[{b:.31,v:.1,c:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]]},{b:.4,v:.09,c:[[57,60,64],[53,57,60],[60,64,67],[55,59,62]]},{b:.5,v:.07,c:[[57,60,64,67],[53,57,60,64],[48,55,59,64],[55,59,62,67]]}],PT=[0,1,2,1,3,1,2,1];
+function sched(){if(!ac)return;while(nextT<ac.currentTime+.5){const th=TH[ti],ch=th.c[(stp>>3)%4],s=stp&7,e=[...ch,ch[0]+12],at=Math.max(nextT,ac.currentTime)-ac.currentTime;
+if(mOn){if(s===0){tone(nf(ch[0]-12),at,th.b*7,'sine',th.v*1.3,mg,0,.05);ch.forEach(m=>tone(nf(m),at,th.b*7.5,'triangle',th.v*.35,mg,0,.6))}
+tone(nf(e[PT[s]]+12),at,.9,'triangle',th.v,mg);
+if(s%2===0&&Math.random()<.45)tone(nf(rd(PE)),at,1.1,'sine',th.v*.8,mg)}
+nextT+=th.b;stp++}}
+function init(){if(ac){ac.state==='suspended'&&ac.resume();return}
+const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();
+const k=ac.createDynamicsCompressor();mg=ac.createGain();sg=ac.createGain();mg.gain.value=mOn?.7:0;sg.gain.value=sOn?1:0;mg.connect(k);sg.connect(k);k.connect(ac.destination);
+nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
 
-    <!-- Contenedor principal -->
-    <main class="w-full max-w-2xl bg-slate-900/70 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/10 overflow-hidden">
+setInterval(()=>{if(!ok())return;if(ti===0){if(Math.random()<.6)for(let i=0;i<3;i++)tone(2400+Math.random()*800,i*.09,.07,'sine',.04,0,3200+Math.random()*600)}else if(ti===1){if(Math.random()<.35)tone(nf(rd([57,64,69])),0,2,'sine',.05)}else for(let i=0;i<4;i++)tone(4300,i*.07,.04,'square',.01)},1700)}
+['pointerdown','keydown'].forEach(v=>addEventListener(v,init,{capture:true}));
+document.addEventListener('visibilitychange',()=>ac&&(document.hidden?ac.suspend():ac.resume()));
+const _s=set;set=function(a){_s(a);init();clearInterval(lp);const c=AC[a];if(!ac||!c)return;if(ok()&&c.on)run(c.on);if(c.lp)lp=setInterval(()=>ok()&&run(c.lp[1]),c.lp[0]);
+if(a==='selfie')setTimeout(()=>{if(cur==='selfie'&&ok()){nz(0,.05,.5,4000,1);nz(.07,.08,.4,2500,1);X.chime([84,88])}},1300)};
+const _h=heart;heart=function(x,y,c){_h(x,y,c);if(ok()){const t=ac.currentTime;if(t-lastH>.07){lastH=t;X.pop()}if(miles[n])X.chime([72,76,79,84,88])}};
+const _p=speak;speak=function(w,t){_p(w,t);if(ok()){const f=(w==='g'?880:520)*(1+Math.random()*.25);tone(f,0,.07,'triangle',.06);tone(f*1.25,.08,.09,'triangle',.05)}};
+const on=(id,f)=>$(id).addEventListener('click',()=>{init();ok()&&f()});
+on('time',()=>X.chime([76,81,88]));
+on('petals',()=>{for(let i=0;i<10;i++)tone(nf(rd(PE)+12),i*.35,1.2,'sine',.07)});
+on('garden',()=>{for(let i=0;i<8;i++){const f=nf(PE[i%6]);tone(f,i*.16,.25,'sine',.12,0,f*1.5)}});
+on('bfly',()=>{for(let i=0;i<7;i++){tone(900,i*.35,.1,'sine',.04,0,1300);tone(1300,i*.35+.1,.1,'sine',.04,0,900)}});
+on('wish',()=>{tone(3200,0,1.3,'sine',.1,0,300);for(let i=0;i<5;i++)tone(nf(rd(PE)+12),.9+i*.1,.8,'sine',.08)});
+on('love',()=>{X.chime([60,64,67,72]);X.pad([48,55,60,64,67],2.4);X.beat()});
+let rs;window.rainSnd=on=>{if(!ac)return;if(rs){const o=rs;o.g.gain.setTargetAtTime(0,ac.currentTime,.2);setTimeout(()=>o.s.stop(),900);rs=0}if(on){const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb;s.loop=true;b.type='bandpass';b.frequency.value=1800;b.Q.value=.5;g.gain.value=0;g.gain.setTargetAtTime(.12,ac.currentTime,.3);s.connect(b);b.connect(g);g.connect(sg);s.start();rs={s,g}}};
+window.sfx=n=>ok()&&X[n]&&X[n]();
 
-        <!-- Escenario SVG -->
-        <div class="relative w-full bg-sky-100 overflow-hidden">
-            <svg id="scene-svg" viewBox="0 0 600 380" class="w-full h-auto block state-idle" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <!-- Gradientes del entorno -->
-                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#bae6fd" />
-                        <stop offset="65%" stop-color="#e0f2fe" />
-                        <stop offset="100%" stop-color="#fef9c3" />
-                    </linearGradient>
-                    <linearGradient id="grassBack" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#86efac" />
-                        <stop offset="100%" stop-color="#4ade80" />
-                    </linearGradient>
-                    <linearGradient id="grassFront" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#4ade80" />
-                        <stop offset="100%" stop-color="#22c55e" />
-                    </linearGradient>
-                    <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#5c4033" />
-                        <stop offset="50%" stop-color="#78523d" />
-                        <stop offset="100%" stop-color="#4a3228" />
-                    </linearGradient>
-                    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
-                        <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
-                    </radialGradient>
-                    <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stop-color="#f472b6" stop-opacity="0.85" />
-                        <stop offset="100%" stop-color="#f472b6" stop-opacity="0" />
-                    </radialGradient>
-                </defs>
+$('sfx').onclick=e=>{sOn=!sOn;e.currentTarget.classList.toggle('on',sOn);init();sg&&sg.gain.setTargetAtTime(sOn?1:0,ac.currentTime,.05);flash(sOn?'🔊 Sonidos activados':'🔊 Sonidos apagados')};
 
-                <!-- 1. CIELO Y SOL -->
-                <rect width="600" height="380" fill="url(#skyGrad)" />
-                <circle cx="95" cy="70" r="65" fill="url(#sunGlow)" />
-                <circle cx="95" cy="70" r="24" fill="#fef9c3" />
-
-                <!-- Nubes suaves -->
-                <g fill="#ffffff" opacity="0.75">
-                    <path d="M130,65 Q145,45 168,52 Q185,40 205,55 Q220,55 220,68 Z" />
-                    <path d="M360,82 Q378,62 400,69 Q422,55 445,72 Q462,72 462,86 Z" />
-                </g>
-
-                <!-- 2. ÁRBOL GRANDE DEL PARQUE (Derecha/Fondo) -->
-                <g id="park-tree">
-                    <!-- Tronco -->
-                    <path d="M445,285 Q455,200 442,130 L498,130 Q482,205 510,285 Z" fill="url(#trunkGrad)" />
-                    <!-- Textura sutil corteza -->
-                    <path d="M460,260 Q468,220 462,175" stroke="#4a3228" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4" />
-                    <path d="M482,270 Q475,230 480,190" stroke="#4a3228" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.4" />
-                    <!-- Copa frondosa -->
-                    <circle cx="430" cy="115" r="55" fill="#16a34a" />
-                    <circle cx="495" cy="95" r="68" fill="#15803d" />
-                    <circle cx="550" cy="130" r="52" fill="#16a34a" />
-                    <circle cx="465" cy="72" r="50" fill="#22c55e" />
-                    <circle cx="515" cy="110" r="45" fill="#4ade80" opacity="0.55" />
-                    <circle cx="410" cy="105" r="35" fill="#4ade80" opacity="0.45" />
-                </g>
-
-                <!-- Arbustos al fondo -->
-                <g fill="#16a34a" opacity="0.85">
-                    <circle cx="40" cy="260" r="38" />
-                    <circle cx="88" cy="268" r="30" />
-                    <circle cx="135" cy="272" r="24" />
-                    <circle cx="540" cy="268" r="34" />
-                </g>
-
-                <!-- 3. CÉSPED -->
-                <path d="M0,265 Q150,248 300,262 T600,255 L600,380 L0,380 Z" fill="url(#grassBack)" />
-                <path d="M0,285 Q180,275 360,290 T600,282 L600,380 L0,380 Z" fill="url(#grassFront)" />
-
-                <!-- Pequeñas flores en el césped -->
-                <g opacity="0.9">
-                    <circle cx="75" cy="315" r="4" fill="#fef08a" />
-                    <circle cx="95" cy="332" r="3.5" fill="#fbcfe8" />
-                    <circle cx="485" cy="325" r="4" fill="#fef08a" />
-                    <circle cx="520" cy="310" r="3.5" fill="#fbcfe8" />
-                    <circle cx="42" cy="295" r="3" fill="#ffffff" />
-                </g>
-
-                <!-- 4. HOJAS CAYENDO -->
-                <g id="falling-leaves" fill="#86efac">
-                    <ellipse class="falling-leaf" cx="420" cy="10" rx="6" ry="3" style="animation-duration: 7s; animation-delay: 0s;" />
-                    <ellipse class="falling-leaf" cx="260" cy="10" rx="5" ry="2.5" fill="#bbf7d0" style="animation-duration: 9s; animation-delay: 2s;" />
-                    <ellipse class="falling-leaf" cx="480" cy="10" rx="6" ry="3" fill="#4ade80" style="animation-duration: 8s; animation-delay: 4s;" />
-                    <ellipse class="falling-leaf" cx="150" cy="10" rx="4.5" ry="2.5" fill="#fef08a" style="animation-duration: 10s; animation-delay: 1s;" />
-                </g>
-
-                <!-- 5. SOMBRAS EN EL SUELO -->
-                <ellipse id="girl-shadow" class="anim-part" cx="238" cy="340" rx="42" ry="10" fill="#14532d" opacity="0.22" />
-                <ellipse id="boy-shadow" class="anim-part" cx="362" cy="340" rx="44" ry="10" fill="#14532d" opacity="0.22" />
-
-                <!-- =========================================================
-                     6. PERSONAJES
-                     ========================================================= -->
-                <g id="characters-wrapper">
-
-                    <!-- ==================== CHICA (Izquierda) ==================== -->
-                    <g id="girl-group" class="anim-part">
-                        <g id="girl-torso-group">
-                            <!-- Piernas / Jeans -->
-                            <rect x="214" y="275" width="20" height="58" rx="9" fill="#334155" />
-                            <rect x="242" y="275" width="20" height="58" rx="9" fill="#334155" />
-                            <!-- Zapatos -->
-                            <ellipse cx="223" cy="335" rx="13" ry="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-                            <ellipse cx="253" cy="335" rx="13" ry="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-
-                            <!-- Brazo izquierdo (externo) -->
-                            <g id="girl-arm-left" class="anim-part">
-                                <rect x="190" y="206" width="18" height="56" rx="9" fill="#f6d1bd" stroke="#e4b79e" stroke-width="1" />
-                                <!-- Manga camiseta blanca -->
-                                <path d="M188,200 Q199,192 211,202 L209,224 L189,224 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
-                            </g>
-
-                            <!-- Brazo derecho (interno, hacia el chico) -->
-                            <g id="girl-arm-right" class="anim-part">
-                                <rect x="266" y="206" width="18" height="56" rx="9" fill="#f6d1bd" stroke="#e4b79e" stroke-width="1" />
-                                <!-- Manga camiseta blanca -->
-                                <path d="M263,202 Q275,192 286,200 L285,224 L265,224 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
-                            </g>
-
-                            <!-- Torso / Camiseta Blanca -->
-                            <path d="M206,202 Q238,195 270,202 L274,282 Q238,288 202,282 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
-                            <!-- Detalle cuello camiseta -->
-                            <path d="M224,200 Q238,214 252,200" fill="#f6d1bd" stroke="#e2e8f0" stroke-width="1.5" />
-
-                            <!-- Cuello -->
-                            <rect x="229" y="182" width="18" height="22" rx="6" fill="#f6d1bd" />
-
-                            <!-- Cabeza -->
-                            <g id="girl-head" class="anim-part">
-                                <!-- Cabello recogido atrás (moño/cola) -->
-                                <ellipse cx="195" cy="142" rx="16" ry="20" fill="#1e1b24" />
-                                <circle cx="204" cy="136" r="10" fill="#3f3f46" />
-                                <!-- Orejas -->
-                                <circle cx="198" cy="150" r="8.5" fill="#f6d1bd" stroke="#e4b79e" stroke-width="1" />
-                                <!-- Arete pequeño brillante -->
-                                <circle cx="196" cy="157" r="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8" />
-                                <circle cx="278" cy="150" r="8.5" fill="#f6d1bd" stroke="#e4b79e" stroke-width="1" />
-                                <circle cx="280" cy="157" r="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8" />
-
-                                <!-- Rostro -->
-                                <ellipse cx="238" cy="146" rx="39" ry="42" fill="#f6d1bd" />
-
-                                <!-- Cabello oscuro recogido hacia atrás -->
-                                <path d="M198,146 C198,108 216,96 238,96 C260,96 278,108 278,146 C272,126 258,116 238,114 C218,116 204,126 198,146 Z" fill="#1e1b24" />
-                                <!-- Mechones suaves del cabello recogido -->
-                                <path d="M210,112 Q232,102 256,110" stroke="#3f3f46" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6" />
-
-                                <!-- Cejas definidas -->
-                                <path d="M214,132 Q223,127 231,132" stroke="#1e1b24" stroke-width="2.4" fill="none" stroke-linecap="round" />
-                                <path d="M245,132 Q253,127 262,132" stroke="#1e1b24" stroke-width="2.4" fill="none" stroke-linecap="round" />
-
-                                <!-- Rubor / Sonrojo -->
-                                <g id="girl-blush" opacity="0.22" class="anim-fast">
-                                    <ellipse cx="215" cy="157" rx="11" ry="6.5" fill="url(#blushGrad)" />
-                                    <ellipse cx="261" cy="157" rx="11" ry="6.5" fill="url(#blushGrad)" />
-                                </g>
-
-                                <!-- OJOS: Abiertos con pestañas -->
-                                <g id="girl-eyes-open" class="expr active eye-blink">
-                                    <!-- Ojo izquierdo -->
-                                    <ellipse cx="223" cy="144" rx="5.5" ry="6" fill="#1e1b24" />
-                                    <circle cx="225" cy="142" r="2" fill="#ffffff" />
-                                    <path d="M216,141 Q223,136 230,141" stroke="#1e1b24" stroke-width="2.2" fill="none" stroke-linecap="round" />
-                                    <path d="M217,140 L214,136" stroke="#1e1b24" stroke-width="1.6" stroke-linecap="round" />
-                                    <!-- Ojo derecho -->
-                                    <ellipse cx="253" cy="144" rx="5.5" ry="6" fill="#1e1b24" />
-                                    <circle cx="255" cy="142" r="2" fill="#ffffff" />
-                                    <path d="M246,141 Q253,136 260,141" stroke="#1e1b24" stroke-width="2.2" fill="none" stroke-linecap="round" />
-                                    <path d="M259,140 L262,136" stroke="#1e1b24" stroke-width="1.6" stroke-linecap="round" />
-                                </g>
-
-                                <!-- OJOS: Cerrados felices (Besar / Abrazar / Reír) -->
-                                <g id="girl-eyes-happy" class="expr">
-                                    <path d="M216,146 Q223,137 230,146" stroke="#1e1b24" stroke-width="2.8" fill="none" stroke-linecap="round" />
-                                    <path d="M246,146 Q253,137 260,146" stroke="#1e1b24" stroke-width="2.8" fill="none" stroke-linecap="round" />
-                                </g>
-
-                                <!-- OJOS: Tímidos (Sonrojarse) -->
-                                <g id="girl-eyes-shy" class="expr">
-                                    <ellipse cx="220" cy="145" rx="5" ry="5.5" fill="#1e1b24" />
-                                    <circle cx="221.5" cy="143" r="1.8" fill="#ffffff" />
-                                    <ellipse cx="250" cy="145" rx="5" ry="5.5" fill="#1e1b24" />
-                                    <circle cx="251.5" cy="143" r="1.8" fill="#ffffff" />
-                                </g>
-
-                                <!-- BOCAS -->
-                                <!-- Sonrisa dulce -->
-                                <g id="girl-mouth-smile" class="expr active">
-                                    <path d="M229,165 Q238,174 247,165" stroke="#be123c" stroke-width="2.5" fill="none" stroke-linecap="round" />
-                                </g>
-                                <!-- Risa abierta -->
-                                <g id="girl-mouth-laugh" class="expr">
-                                    <path d="M226,163 Q238,180 250,163 Z" fill="#be123c" />
-                                    <path d="M229,164 L247,164" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-                                </g>
-                                <!-- Boquita tímida -->
-                                <g id="girl-mouth-shy" class="expr">
-                                    <path d="M233,167 Q238,163 243,167" stroke="#be123c" stroke-width="2.2" fill="none" stroke-linecap="round" />
-                                </g>
-                            </g>
-                        </g>
-                    </g>
-
-                    <!-- ==================== CHICO (Derecha) ==================== -->
-                    <g id="boy-group" class="anim-part">
-                        <g id="boy-torso-group">
-                            <!-- Piernas / Jeans oscuros -->
-                            <rect x="338" y="275" width="21" height="58" rx="9" fill="#1e293b" />
-                            <rect x="367" y="275" width="21" height="58" rx="9" fill="#1e293b" />
-                            <!-- Zapatos -->
-                            <ellipse cx="348" cy="335" rx="14" ry="6" fill="#18181b" />
-                            <ellipse cx="378" cy="335" rx="14" ry="6" fill="#18181b" />
-
-                            <!-- Brazo derecho (externo) -->
-                            <g id="boy-arm-right" class="anim-part">
-                                <rect x="394" y="204" width="19" height="58" rx="9" fill="#f3ccb8" stroke="#dfae95" stroke-width="1" />
-                                <!-- Manga camiseta negra -->
-                                <path d="M391,199 Q404,190 416,199 L415,224 L393,224 Z" fill="#18181b" />
-                            </g>
-
-                            <!-- Brazo izquierdo (interno, hacia la chica) -->
-                            <g id="boy-arm-left" class="anim-part">
-                                <rect x="313" y="204" width="19" height="58" rx="9" fill="#f3ccb8" stroke="#dfae95" stroke-width="1" />
-                                <!-- Manga camiseta negra -->
-                                <path d="M310,199 Q323,190 335,199 L334,224 L312,224 Z" fill="#18181b" />
-                            </g>
-
-                            <!-- Torso / Camiseta Negra Deportiva -->
-                            <path d="M328,198 Q363,192 398,198 L402,282 Q363,288 324,282 Z" fill="#18181b" />
-                            <!-- Cuello en V -->
-                            <path d="M348,197 L363,213 L378,197" fill="#f3ccb8" />
-
-                            <!-- Diseño deportivo blanco en el pecho (inspirado en la foto) -->
-                            <g transform="translate(363, 240)" fill="none" stroke="#ffffff">
-                                <!-- Rayas horizontales -->
-                                <line x1="-22" y1="8" x2="22" y2="8" stroke-width="2" stroke-linecap="round" />
-                                <line x1="-25" y1="13" x2="25" y2="13" stroke-width="2" stroke-linecap="round" />
-                                <line x1="-20" y1="18" x2="20" y2="18" stroke-width="1.8" stroke-linecap="round" />
-                                <!-- Emblema de tres hojas -->
-                                <path d="M0,3 C-5,-5 -4,-13 0,-17 C4,-13 5,-5 0,3 Z" fill="#ffffff" stroke="none" />
-                                <path d="M-2,4 C-11,1 -16,-5 -15,-10 C-9,-9 -4,-4 -2,4 Z" fill="#ffffff" stroke="none" />
-                                <path d="M2,4 C11,1 16,-5 15,-10 C9,-9 4,-4 2,4 Z" fill="#ffffff" stroke="none" />
-                            </g>
-
-                            <!-- Cuello -->
-                            <rect x="353" y="180" width="20" height="22" rx="6" fill="#f3ccb8" />
-
-                            <!-- Cabeza -->
-                            <g id="boy-head" class="anim-part">
-                                <!-- Orejas -->
-                                <circle cx="322" cy="148" r="8.5" fill="#f3ccb8" stroke="#dfae95" stroke-width="1" />
-                                <circle cx="404" cy="148" r="8.5" fill="#f3ccb8" stroke="#dfae95" stroke-width="1" />
-
-                                <!-- Visera oscura de la gorra puesta HACIA ATRÁS -->
-                                <path d="M396,125 Q424,132 426,144 Q422,150 398,142 Z" fill="#18181b" />
-
-                                <!-- Rostro -->
-                                <ellipse cx="363" cy="144" rx="40" ry="43" fill="#f3ccb8" />
-
-                                <!-- Cuerpo de la gorra (claro, tipo beige/gris) hacia atrás -->
-                                <path d="M320,130 C320,94 342,84 365,84 C390,84 408,96 408,132 C392,118 345,114 320,130 Z" fill="#d6d3d1" stroke="#a8a29e" stroke-width="1.5" />
-                                <!-- Correa trasera (snapback) visible al frente -->
-                                <rect x="336" y="109" width="28" height="7" rx="3" fill="#27272a" />
-
-                                <!-- Flequillo oscuro que asoma por debajo de la gorra -->
-                                <path d="M324,132 Q330,118 338,132 Q346,118 354,133 Q362,117 372,131 Q382,119 390,130 Q396,122 401,134 L401,122 Q363,108 324,122 Z" fill="#18181b" />
-
-                                <!-- Cejas -->
-                                <path d="M337,134 Q347,129 355,134" stroke="#18181b" stroke-width="2.6" fill="none" stroke-linecap="round" />
-                                <path d="M371,134 Q380,129 389,134" stroke="#18181b" stroke-width="2.6" fill="none" stroke-linecap="round" />
-
-                                <!-- Rubor / Sonrojo -->
-                                <g id="boy-blush" opacity="0.2" class="anim-fast">
-                                    <ellipse cx="340" cy="156" rx="11" ry="6.5" fill="url(#blushGrad)" />
-                                    <ellipse cx="386" cy="156" rx="11" ry="6.5" fill="url(#blushGrad)" />
-                                </g>
-
-                                <!-- OJOS: Abiertos -->
-                                <g id="boy-eyes-open" class="expr active eye-blink">
-                                    <ellipse cx="347" cy="145" rx="5.2" ry="5.5" fill="#18181b" />
-                                    <circle cx="349" cy="143" r="1.9" fill="#ffffff" />
-                                    <ellipse cx="379" cy="145" rx="5.2" ry="5.5" fill="#18181b" />
-                                    <circle cx="381" cy="143" r="1.9" fill="#ffffff" />
-                                </g>
-
-                                <!-- OJOS: Cerrados felices / Beso -->
-                                <g id="boy-eyes-happy" class="expr">
-                                    <path d="M340,147 Q347,139 354,147" stroke="#18181b" stroke-width="2.8" fill="none" stroke-linecap="round" />
-                                    <path d="M372,147 Q379,139 386,147" stroke="#18181b" stroke-width="2.8" fill="none" stroke-linecap="round" />
-                                </g>
-
-                                <!-- OJOS: Tímidos -->
-                                <g id="boy-eyes-shy" class="expr">
-                                    <ellipse cx="350" cy="146" rx="5" ry="5.2" fill="#18181b" />
-                                    <circle cx="351.5" cy="144" r="1.8" fill="#ffffff" />
-                                    <ellipse cx="382" cy="146" rx="5" ry="5.2" fill="#18181b" />
-                                    <circle cx="383.5" cy="144" r="1.8" fill="#ffffff" />
-                                </g>
-
-                                <!-- BOCAS -->
-                                <!-- Sonrisa relajada -->
-                                <g id="boy-mouth-smile" class="expr active">
-                                    <path d="M354,166 Q363,174 372,166" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round" />
-                                </g>
-                                <!-- Boca de beso (hacia la chica) -->
-                                <g id="boy-mouth-kiss" class="expr">
-                                    <path d="M346,164 Q341,161 346,167 Q341,170 347,172" stroke="#9f1239" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-                                </g>
-                                <!-- Risa abierta -->
-                                <g id="boy-mouth-laugh" class="expr">
-                                    <path d="M351,164 Q363,181 375,164 Z" fill="#9f1239" />
-                                    <path d="M354,165 L372,165" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
-                                </g>
-                                <!-- Boca tímida -->
-                                <g id="boy-mouth-shy" class="expr">
-                                    <path d="M358,167 Q363,164 368,167" stroke="#7c2d12" stroke-width="2.2" fill="none" stroke-linecap="round" />
-                                </g>
-                            </g>
-                        </g>
-                    </g>
-
-                    <!-- Manos entrelazadas (solo visibles en 'Agarrarse de la mano') -->
-                    <g id="held-hands-group" opacity="0" class="anim-fast">
-                        <ellipse cx="300" cy="264" rx="14" ry="10" fill="#f5ceb9" stroke="#dfae95" stroke-width="1.5" />
-                        <path d="M294,262 Q300,268 306,262" stroke="#c08469" stroke-width="1.5" fill="none" stroke-linecap="round" />
-                    </g>
-                </g>
-
-                <!-- 7. EFECTOS ESPECIALES (Corazones, destellos, símbolos de rubor) -->
-                <g id="effects-hearts" opacity="0" class="anim-fast">
-                    <path class="fx-heart" d="M300,118 C300,112 292,110 290,116 C288,110 280,112 280,118 C280,126 290,132 290,132 C290,132 300,126 300,118 Z" fill="#ec4899" />
-                    <path class="fx-heart" d="M325,98 C325,93 319,92 317.5,96.5 C316,92 310,93 310,98 C310,104 317.5,109 317.5,109 C317.5,109 325,104 325,98 Z" fill="#f472b6" />
-                    <path class="fx-heart" d="M275,92 C275,87 269,86 267.5,90.5 C266,86 260,87 260,92 C260,98 267.5,103 267.5,103 C267.5,103 275,98 275,92 Z" fill="#fb7185" />
-                </g>
-
-                <g id="effects-sparkles" opacity="0" class="anim-fast" fill="#facc15">
-                    <path class="fx-spark" d="M200,110 L204,100 L208,110 L218,114 L208,118 L204,128 L200,118 L190,114 Z" />
-                    <path class="fx-spark" d="M405,105 L408,97 L411,105 L419,108 L411,111 L408,119 L405,111 L397,108 Z" />
-                    <path class="fx-spark" d="M300,72 L303,64 L306,72 L314,75 L306,78 L303,86 L300,78 L292,75 Z" />
-                </g>
-
-                <g id="effects-blush" opacity="0" class="anim-fast" stroke="#f472b6" stroke-width="2.2" fill="none" stroke-linecap="round">
-                    <path d="M188,125 L194,119 M192,131 L198,125" />
-                    <path d="M412,122 L406,116 M408,128 L402,122" />
-                </g>
-
-            </svg>
-        </div>
-
-        <!-- Panel de controles interactivos -->
-        <section class="p-4 sm:p-5 bg-slate-950/60 border-t border-white/10">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-                <button type="button" data-action="kiss" class="action-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm">
-                    <span>💋</span> Besar
-                </button>
-                <button type="button" data-action="hug" class="action-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm">
-                    <span>🤗</span> Abrazar
-                </button>
-                <button type="button" data-action="hold" class="action-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm col-span-2 sm:col-span-2">
-                    <span>🤝</span> Agarrarse de la mano
-                </button>
-                <button type="button" data-action="blush" class="action-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm">
-                    <span>😳</span> Sonrojarse
-                </button>
-                <button type="button" data-action="laugh" class="action-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm">
-                    <span>😄</span> Reírse
-                </button>
-                <button type="button" data-action="jump" class="action-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm">
-                    <span>🤩</span> Saltar
-                </button>
-                <button type="button" data-action="idle" class="action-btn active flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm">
-                    <span>😊</span> Normal
-                </button>
-            </div>
-        </section>
-    </main>
-
-    <script>
-        // Referencias a elementos del DOM
-        const svg = document.getElementById('scene-svg');
-        const buttons = document.querySelectorAll('.action-btn');
-
-        // Grupos de expresiones y efectos
-        const expressions = {
-            girlEyes: {
-                open: document.getElementById('girl-eyes-open'),
-                happy: document.getElementById('girl-eyes-happy'),
-                shy: document.getElementById('girl-eyes-shy')
-            },
-            girlMouth: {
-                smile: document.getElementById('girl-mouth-smile'),
-                laugh: document.getElementById('girl-mouth-laugh'),
-                shy: document.getElementById('girl-mouth-shy')
-            },
-            boyEyes: {
-                open: document.getElementById('boy-eyes-open'),
-                happy: document.getElementById('boy-eyes-happy'),
-                shy: document.getElementById('boy-eyes-shy')
-            },
-            boyMouth: {
-                smile: document.getElementById('boy-mouth-smile'),
-                kiss: document.getElementById('boy-mouth-kiss'),
-                laugh: document.getElementById('boy-mouth-laugh'),
-                shy: document.getElementById('boy-mouth-shy')
-            },
-            effects: {
-                hearts: document.getElementById('effects-hearts'),
-                sparkles: document.getElementById('effects-sparkles'),
-                blush: document.getElementById('effects-blush')
-            }
-        };
-
-        function setGroupActive(group, activeKey) {
-            Object.entries(group).forEach(([key, el]) => {
-                if (el) el.classList.toggle('active', key === activeKey);
-            });
-        }
-
-        function updateEffects(state) {
-            const hearts = document.querySelectorAll('.fx-heart');
-            const sparks = document.querySelectorAll('.fx-spark');
-
-            // Reset
-            expressions.effects.hearts.style.opacity = '0';
-            expressions.effects.sparkles.style.opacity = '0';
-            expressions.effects.blush.style.opacity = '0';
-            hearts.forEach(h => h.classList.remove('heart-active'));
-            sparks.forEach(s => s.classList.remove('sparkle-active'));
-
-            if (state === 'kiss' || state === 'hug') {
-                expressions.effects.hearts.style.opacity = '1';
-                hearts.forEach((h, i) => {
-                    h.style.animationDelay = `${i * 0.55}s`;
-                    h.classList.add('heart-active');
-                });
-            }
-            if (state === 'laugh' || state === 'jump' || state === 'hug') {
-                expressions.effects.sparkles.style.opacity = '1';
-                sparks.forEach((s, i) => {
-                    s.style.animationDelay = `${i * 0.35}s`;
-                    s.classList.add('sparkle-active');
-                });
-            }
-            if (state === 'blush') {
-                expressions.effects.blush.style.opacity = '1';
-            }
-        }
-
-        function setAction(action) {
-            // Actualizar clase principal en el SVG
-            svg.classList.remove('state-idle', 'state-kiss', 'state-hug', 'state-hold', 'state-blush', 'state-laugh', 'state-jump');
-            svg.classList.add(`state-${action}`);
-
-            // Actualizar botón activo
-            buttons.forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.action === action);
-            });
-
-            // Actualizar expresiones faciales según la acción
-            switch (action) {
-                case 'kiss':
-                    setGroupActive(expressions.girlEyes, 'happy');
-                    setGroupActive(expressions.girlMouth, 'smile');
-                    setGroupActive(expressions.boyEyes, 'happy');
-                    setGroupActive(expressions.boyMouth, 'kiss');
-                    break;
-                case 'hug':
-                    setGroupActive(expressions.girlEyes, 'happy');
-                    setGroupActive(expressions.girlMouth, 'smile');
-                    setGroupActive(expressions.boyEyes, 'happy');
-                    setGroupActive(expressions.boyMouth, 'smile');
-                    break;
-                case 'hold':
-                    setGroupActive(expressions.girlEyes, 'open');
-                    setGroupActive(expressions.girlMouth, 'smile');
-                    setGroupActive(expressions.boyEyes, 'open');
-                    setGroupActive(expressions.boyMouth, 'smile');
-                    break;
-                case 'blush':
-                    setGroupActive(expressions.girlEyes, 'shy');
-                    setGroupActive(expressions.girlMouth, 'shy');
-                    setGroupActive(expressions.boyEyes, 'shy');
-                    setGroupActive(expressions.boyMouth, 'shy');
-                    break;
-                case 'laugh':
-                    setGroupActive(expressions.girlEyes, 'happy');
-                    setGroupActive(expressions.girlMouth, 'laugh');
-                    setGroupActive(expressions.boyEyes, 'happy');
-                    setGroupActive(expressions.boyMouth, 'laugh');
-                    break;
-                case 'jump':
-                    setGroupActive(expressions.girlEyes, 'happy');
-                    setGroupActive(expressions.girlMouth, 'laugh');
-                    setGroupActive(expressions.boyEyes, 'happy');
-                    setGroupActive(expressions.boyMouth, 'laugh');
-                    break;
-                default: // idle
-                    setGroupActive(expressions.girlEyes, 'open');
-                    setGroupActive(expressions.girlMouth, 'smile');
-                    setGroupActive(expressions.boyEyes, 'open');
-                    setGroupActive(expressions.boyMouth, 'smile');
-                    break;
-            }
-
-            updateEffects(action);
-        }
-
-        // Eventos para los botones de acción
-        buttons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                setAction(btn.dataset.action);
-            });
-        });
-    </script>
+})();
+</script>
+<script>
+(()=>{
+Object.assign(A,{
+icecream:{ic:'🍦',l:'Helado',n:'Un helado para compartir 🍦',e:'happy',g:'smile',b:'smile',p:1},
+umbrella:{ic:'☔',l:'Paraguas',n:'Bajo un solo paraguas, juntitos ☔',e:'happy',g:'smile',b:'smile',p:1},
+picnic:{ic:'🧺',l:'Picnic',n:'Picnic en el parque 🧺',e:'happy',g:'smile',b:'smile',p:1},
+bench:{ic:'🪑',l:'En la banca',n:'Sentados en la banca, sin prisa 🪑',e:'happy',g:'smile',b:'smile',p:1},
+propose:{ic:'💍',l:'Propuesta',n:'¿Quieres pasar la vida conmigo? 💍',e:'shy',g:'shy',b:'smile',p:1}});
+Object.assign(E,{
+icecream:()=>puff(pk([230,370]),135,pk(['😋','🍦','💕']),{s:16,dy:-60}),
+umbrella:()=>heart(rnd(250,350),rnd(160,200),'#fda4af'),
+picnic:()=>puff(pk([250,350]),pk([285,300]),pk(['🍓','🍎','🧺','💕']),{s:16,dy:-70}),
+bench:()=>heart(rnd(230,370),rnd(110,140),'#fdba74'),
+propose:()=>{heart(rnd(200,400),rnd(120,180));puff(rnd(260,340),110,pk(['💍','✨','💖']),{s:20,dy:-70})}});
+Object.assign(EI,{icecream:800,umbrella:1200,picnic:900,bench:1100,propose:500});
+add('icecream',"Prueba el mío, es de fresa 🍓|¡Se me derrite, jaja!|Tienes helado en la nariz|Compartamos un poquito","Yo invito el helado, mi amor|Dame una probadita|Sabe más rico contigo|¡Ay, se me cayó una bolita!");
+add('umbrella',"Ven, aquí cabemos los dos|Me encanta la lluvia contigo|Qué calentito aquí abajo|Escucho las gotitas ☔","Yo te cubro, mi reina|Ni la lluvia nos arruina el día|Pégate más, que te mojas|Contigo bajo la lluvia es poesía");
+add('picnic',"Traje fresas para ti 🍓|Qué rico huele todo|Un picnic perfecto, amor|¿Me pasas un sándwich?","Tú traes la sonrisa, yo la comida|Cuidado con las hormigas, jaja|Este es mi plan favorito|Toma, la manzana más roja es para ti");
+add('bench',"Descansemos aquí un ratito|Recuéstame en tu hombro|Qué linda vista tiene esta banca|Quiero quedarme sentada contigo","Aquí tenemos todo el tiempo|Mira cómo pasan las nubes|Mi mano en la tuya, siempre|Eres mi mejor compañía");
+add('propose',"¿Eso es lo que creo que es? 😭|¡Sí, sí, mil veces sí!|No puedo parar de llorar de felicidad|¡Mira esos fuegos artificiales!","Melisita, ¿quieres casarte conmigo? 💍|Eres lo mejor de mi vida|Quiero despertar a tu lado siempre|Te amo con todo mi corazón");
+['icecream','umbrella','picnic','bench','propose'].forEach(k=>{const b=document.createElement('button');b.dataset.a=k;b.textContent=A[k].ic+' '+A[k].l;$('acts2').appendChild(b)});
+let h='';
+for(let i=0;i<30;i++){const x=rnd(-20,620),d=rnd(.45,.8);h+=`<line class="rd" x1="${x}" y1="0" x2="${x-5}" y2="14" style="animation-duration:${d}s;animation-delay:-${rnd(0,d)}s"/>`}$('rain').innerHTML=h;
+h='';for(let i=0;i<26;i++)h+=`<circle class="sn" cx="${rnd(0,600)}" cy="0" r="${rnd(1.5,3.2)}" style="animation-duration:${rnd(5,9)}s;animation-delay:-${rnd(0,8)}s"/>`;$('snow').innerHTML=h;
+h='';[[90,350],[300,366],[470,348],[40,364],[560,334]].forEach(([x,y],i)=>h+=`<ellipse class="pd" cx="${x}" cy="${y}" rx="24" ry="5"/><ellipse class="rp" cx="${x}" cy="${y}" rx="20" ry="4" style="animation-delay:-${i*.4}s"/>`);$('pud').innerHTML=h;
+h='';[[110,90,0],[300,50,.6],[490,100,1.1]].forEach(([x,y,d],j)=>{let l='';for(let i=0;i<12;i++){const a=i*Math.PI/6;l+=`<line x1="${x+Math.cos(a)*10}" y1="${y+Math.sin(a)*10}" x2="${x+Math.cos(a)*38}" y2="${y+Math.sin(a)*38}" stroke="${['#f43f5e','#fbbf24','#fb7185'][j]}"/>`}h+=`<g class="fb" style="animation-delay:${d}s">${l}</g>`});$('fw').innerHTML=h;
+let wi=0,pw=0;
+function setW(i,q){wi=i;svg.classList.remove('w-rain','w-snow');if(i)svg.classList.add(i===1?'w-rain':'w-snow');window.rainSnd&&rainSnd(i===1);if(!q)flash(['☀️ Vuelve el sol','🌧️ Llueve y se forman charcos','❄️ Está nevando en el parque'][i])}
+$('wbtn').onclick=()=>{setW((wi+1)%3);window.sfx&&sfx(wi===2?'twink':'drip')};
+const _u=set;set=function(a){const was=cur;_u(a);if(a==='umbrella'&&was!=='umbrella'){pw=wi;setW(1,1)}else if(was==='umbrella'&&a!=='umbrella')setW(pw,1)};
+const KEY='carta-melisita',DEF='Mi Melisita,\n\nGracias por cada risa, cada abrazo y cada paseo juntos. Contigo hasta un día cualquiera se vuelve el mejor del año.\n\nTe amo hoy, mañana y siempre.\n\nTuyo, Gaddiel 💖';
+let mem,ed=false;
+const ld=()=>{if(mem)return mem;try{return localStorage.getItem(KEY)||DEF}catch(e){return DEF}};
+function showL(edit){ed=!!edit;$('ltx').textContent=ld();$('lta').value=ld();$('ltx').hidden=ed;$('lta').hidden=!ed;$('led').textContent=ed?'💾 Guardar':'✏️ Editar';$('lt').classList.add('on');window.sfx&&sfx('tada')}
+$('led').onclick=()=>{if(ed){mem=$('lta').value;try{localStorage.setItem(KEY,mem)}catch(e){}showL(false)}else showL(true)};
+$('lcl').onclick=()=>$('lt').classList.remove('on');
+$('lt').onclick=e=>{if(e.target.id==='lt')$('lt').classList.remove('on')};
+$('cbtn').onclick=()=>showL(true);
+$('love').addEventListener('click',()=>setTimeout(()=>showL(false),2400));
+})();
+</script>
+<script>
+(()=>{
+Object.assign(A,{moto:{ic:'🏍️',l:'Moto',n:'Rumbo a la carretera en su MRT 150 TR 🏍️',e:'happy',g:'laugh',b:'smile',p:1}});
+Object.assign(E,{moto:()=>{heart(rnd(230,350),rnd(110,150));if(Math.random()<.6)puff(rnd(150,170),rnd(268,285),'💨',{s:18,dx:-80,dy:-12,d:1.6})}});
+EI.moto=1000;
+add('moto',"¡Agárrate, que voy atrás de ti!|Abrazada a ti no me da miedo|¡Más rápido… no tanto! Jaja|Qué rico el viento en la cara|Me encanta tu moto|Mira qué bonito el camino|Con casco y contigo, feliz|Siento que volamos|Piiip piiip, jiji|No me sueltes, ¿sí?","Agárrate fuerte, mi reina|Hoy la carretera es toda nuestra|Voy despacito, por ti|Casco bien puesto, ¿verdad? 🪖|Mi MRT 150 TR y mi mejor copiloto|¿A dónde vamos, amor?|Contigo el camino nunca es largo|Siente el viento, mi vida|Qué lindo paisaje, pero tú más|Prometo cuidarte siempre");
+D.moto=[["b:¿Lista, mi reina? Abrázame fuerte","g:Lista… pero no corras mucho","b:Voy suavecito, te lo prometo","g:Así sí, ¡vámonos!"],["g:¡Qué bonita está tu MRT 150 TR!","b:Es doble propósito, aguanta todo","g:¿Hasta una escapada de novios?","b:Hasta el fin del mundo contigo"],["b:¿A dónde vamos, amor?","g:Sorpréndeme, tú manejas","b:Entonces hasta donde acabe el camino","g:Y si no acaba, seguimos"],["g:¡El casco me despeinó!","b:Sigues siendo la más linda","g:Siempre con casco, ¿verdad?","b:Primero tu seguridad, mi vida 🪖"],["b:Mira ese letrero verde","g:Jaja, ¿cuánto falta?","b:Ya llegamos, estás aquí","g:Ay, qué cursi, me encanta"]];
+const b=document.createElement('button');b.dataset.a='moto';b.textContent=A.moto.ic+' '+A.moto.l;$('acts2').appendChild(b);
+const _m=set;set=function(a){$('stage').classList.toggle('moto',a==='moto');_m(a)};
+$('moto').addEventListener('pointerdown',()=>{if(cur==='moto'){window.sfx&&sfx('honk');flash('📣 ¡Piiiip piiip!')}});
+})();
+</script>
 </body>
 </html>
