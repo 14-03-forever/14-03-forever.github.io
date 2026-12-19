@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momentos en el Parque</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 55%, #020617 100%);
+            min-height: 100vh;
+        }
+
+        #scene-svg {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Transiciones suaves para todas las partes móviles del SVG */
+        .anim-part {
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+            transform-box: fill-box;
+        }
+
+        .anim-fast {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            transform-box: fill-box;
+        }
+
+        /* Puntos de pivote específicos */
+        #girl-group, #boy-group { transform-origin: bottom center; }
+        #girl-head { transform-origin: 50% 85%; }
+        #boy-head { transform-origin: 50% 85%; }
+        #girl-arm-right { transform-origin: 15% 15%; }
+        #girl-arm-left { transform-origin: 85% 15%; }
+        #boy-arm-left { transform-origin: 85% 15%; }
+        #boy-arm-right { transform-origin: 15% 15%; }
+        #girl-shadow, #boy-shadow { transform-origin: center center; }
+
+        /* Visibilidad de expresiones */
+        .expr {
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .expr.active {
+            opacity: 1;
+        }
+
+        /* --- Animación de respiración y parpadeo (Idle) --- */
+        @keyframes breathe {
+            0%, 100% { transform: translateY(0px) scaleY(1); }
+            50% { transform: translateY(-2.5px) scaleY(1.015); }
+        }
+
+        .state-idle #girl-torso-group { animation: breathe 3.8s ease-in-out infinite; }
+        .state-idle #boy-torso-group { animation: breathe 4.2s ease-in-out infinite 0.5s; }
+
+        @keyframes blink {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.1); }
+        }
+        .eye-blink {
+            transform-origin: center;
+            animation: blink 4.5s infinite;
+        }
+        #boy-eyes-open.eye-blink {
+            animation-delay: 1.2s;
+        }
+
+        /* --- Hojas cayendo en el fondo --- */
+        @keyframes leafFall {
+            0% { transform: translate(0, -20px) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.75; }
+            85% { opacity: 0.75; }
+            100% { transform: translate(60px, 340px) rotate(320deg); opacity: 0; }
+        }
+        .falling-leaf {
+            animation: leafFall linear infinite;
+            opacity: 0;
+        }
+
+        /* --- Corazones flotantes --- */
+        @keyframes floatHeart {
+            0% { transform: translateY(0) scale(0.4); opacity: 0; }
+            20% { opacity: 1; transform: translateY(-18px) scale(1); }
+            80% { opacity: 0.9; transform: translateY(-65px) scale(1.1); }
+            100% { transform: translateY(-90px) scale(0.8); opacity: 0; }
+        }
+        .heart-active {
+            animation: floatHeart 2.4s ease-out infinite;
+        }
+
+        /* --- Destellos y notas de risa --- */
+        @keyframes sparklePop {
+            0%, 100% { transform: scale(0.3) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1.1) rotate(25deg); opacity: 1; }
+        }
+        .sparkle-active {
+            animation: sparklePop 1.6s ease-in-out infinite;
+        }
+
+        /* =========================================================
+           ESTADOS / ACCIONES
+           ========================================================= */
+
+        /* 1. BESAR (Kiss) */
+        .state-kiss #girl-group { transform: translateX(22px); }
+        .state-kiss #boy-group { transform: translateX(-28px); }
+        .state-kiss #girl-head { transform: rotate(8deg) translate(4px, 2px); }
+        .state-kiss #boy-head { transform: rotate(-22deg) translate(-16px, 6px); }
+        .state-kiss #boy-arm-left { transform: rotate(35deg) translate(-6px, -6px); }
+        .state-kiss #girl-arm-right { transform: rotate(-18deg); }
+        .state-kiss #girl-blush, .state-kiss #boy-blush { opacity: 0.85; }
+        .state-kiss #girl-shadow { transform: translateX(22px) scaleX(1.05); }
+        .state-kiss #boy-shadow { transform: translateX(-28px) scaleX(1.05); }
+
+        /* 2. ABRAZAR (Hug) */
+        @keyframes hugSqueeze {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.025); }
+        }
+        .state-hug #girl-group { transform: translateX(36px); }
+        .state-hug #boy-group { transform: translateX(-36px); }
+        .state-hug #girl-head { transform: rotate(12deg) translate(6px, 4px); }
+        .state-hug #boy-head { transform: rotate(-12deg) translate(-6px, 4px); }
+        .state-hug #girl-arm-right { transform: rotate(-58deg) translate(12px, -8px); }
+        .state-hug #boy-arm-left { transform: rotate(58deg) translate(-12px, -8px); }
+        .state-hug #girl-arm-left { transform: rotate(-14deg); }
+        .state-hug #boy-arm-right { transform: rotate(14deg); }
+        .state-hug #girl-blush, .state-hug #boy-blush { opacity: 0.7; }
+        .state-hug #girl-shadow { transform: translateX(32px) scaleX(1.1); }
+        .state-hug #boy-shadow { transform: translateX(-32px) scaleX(1.1); }
+        .state-hug #characters-wrapper { animation: hugSqueeze 2.2s ease-in-out infinite; transform-origin: 300px 300px; }
+
+        /* 3. AGARRARSE DE LA MANO (Hold Hands) */
+        @keyframes swayArms {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(7deg); }
+        }
+        @keyframes swayArmsReverse {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-7deg); }
+        }
+        .state-hold #girl-group { transform: translateX(18px); }
+        .state-hold #boy-group { transform: translateX(-18px); }
+        .state-hold #girl-head { transform: rotate(4deg); }
+        .state-hold #boy-head { transform: rotate(-4deg); }
+        .state-hold #girl-arm-right { transform: rotate(-28deg); }
+        .state-hold #boy-arm-left { transform: rotate(28deg); }
+        .state-hold #held-hands-group { opacity: 1; animation: swayArms 2.4s ease-in-out infinite; transform-origin: center top; }
+        .state-hold #girl-blush, .state-hold #boy-blush { opacity: 0.45; }
+        .state-hold #girl-shadow { transform: translateX(18px); }
+        .state-hold #boy-shadow { transform: translateX(-18px); }
+
+        /* 4. SONROJARSE (Blush) */
+        @keyframes shyShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-1.5px); }
+            75% { transform: translateX(1.5px); }
+        }
+        .state-blush #girl-head { transform: rotate(-9deg) translate(-2px, 3px); }
+        .state-blush #boy-head { transform: rotate(9deg) translate(2px, 3px); }
+        .state-blush #girl-blush, .state-blush #boy-blush { opacity: 1; }
+        .state-blush #girl-arm-right { transform: rotate(20deg) translate(-4px, -4px); }
+        .state-blush #boy-arm-left { transform: rotate(-20deg) translate(4px, -4px); }
+        .state-blush #girl-torso-group { animation: shyShake 0.45s ease-in-out infinite; }
+        .state-blush #boy-torso-group { animation: shyShake 0.5s ease-in-out infinite; }
+
+        /* 5. REÍRSE (Laugh) */
+        @keyframes laughBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+        .state-laugh #girl-group { animation: laughBounce 0.32s ease-in-out infinite; }
+        .state-laugh #boy-group { animation: laughBounce 0.32s ease-in-out infinite 0.14s; }
+        .state-laugh #girl-head { transform: rotate(-6deg) translateY(-2px); }
+        .state-laugh #boy-head { transform: rotate(6deg) translateY(-2px); }
+        .state-laugh #girl-arm-left { transform: rotate(35deg); }
+        .state-laugh #girl-arm-right { transform: rotate(-35deg); }
+        .state-laugh #boy-arm-left { transform: rotate(35deg); }
+        .state-laugh #boy-arm-right { transform: rotate(-35deg); }
+        .state-laugh #girl-blush, .state-laugh #boy-blush { opacity: 0.6; }
+
+        /* 6. SALTAR (Jump) */
+        @keyframes jumpAir {
+            0%, 100% { transform: translateY(0) scaleY(0.96); }
+            15% { transform: translateY(4px) scaleY(0.92); }
+            50% { transform: translateY(-58px) scaleY(1.04); }
+            85% { transform: translateY(3px) scaleY(0.94); }
+        }
+        @keyframes shadowShrink {
+            0%, 100% { transform: scale(1); opacity: 0.25; }
+            15% { transform: scale(1.08); opacity: 0.3; }
+            50% { transform: scale(0.55); opacity: 0.12; }
+            85% { transform: scale(1.06); opacity: 0.28; }
+        }
+        .state-jump #girl-group { animation: jumpAir 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) infinite; }
+        .state-jump #boy-group { animation: jumpAir 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) infinite 0.08s; }
+        .state-jump #girl-shadow { animation: shadowShrink 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) infinite; }
+        .state-jump #boy-shadow { animation: shadowShrink 0.95s cubic-bezier(0.28, 0.84, 0.42, 1) infinite 0.08s; }
+        .state-jump #girl-arm-left { transform: rotate(145deg); }
+        .state-jump #girl-arm-right { transform: rotate(-145deg); }
+        .state-jump #boy-arm-left { transform: rotate(145deg); }
+        .state-jump #boy-arm-right { transform: rotate(-145deg); }
+        .state-jump #girl-blush, .state-jump #boy-blush { opacity: 0.5; }
+
+        /* Estilo de botón activo */
+        .action-btn {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+        .action-btn.active {
+            background-color: rgba(236, 72, 153, 0.85);
+            color: #ffffff;
+            border-color: rgba(244, 114, 182, 0.7);
+            box-shadow: 0 8px 24px -4px rgba(236, 72, 153, 0.5);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6">
+
+    <!-- Contenedor principal -->
+    <main class="w-full max-w-2xl bg-slate-900/70 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/10 overflow-hidden">
+
+        <!-- Escenario SVG -->
+        <div class="relative w-full bg-sky-100 overflow-hidden">
+            <svg id="scene-svg" viewBox="0 0 600 380" class="w-full h-auto block state-idle" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Gradientes del entorno -->
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#bae6fd" />
+                        <stop offset="65%" stop-color="#e0f2fe" />
+                        <stop offset="100%" stop-color="#fef9c3" />
+                    </linearGradient>
+                    <linearGradient id="grassBack" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#86efac" />
+                        <stop offset="100%" stop-color="#4ade80" />
+                    </linearGradient>
+                    <linearGradient id="grassFront" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#4ade80" />
+                        <stop offset="100%" stop-color="#22c55e" />
+                    </linearGradient>
+                    <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#5c4033" />
+                        <stop offset="50%" stop-color="#78523d" />
+                        <stop offset="100%" stop-color="#4a3228" />
+                    </linearGradient>
+                    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95" />
+                        <stop offset="100%" stop-color="#fef08a" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#f472b6" stop-opacity="0.85" />
+                        <stop offset="100%" stop-color="#f472b6" stop-opacity="0" />
+                    </radialGradient>
+                </defs>
+
+                <!-- 1. CIELO Y SOL -->
+                <rect width="600" height="380" fill="url(#skyGrad)" />
+                <circle cx="95" cy="70" r="65" fill="url(#sunGlow)" />
+                <circle cx="95" cy="70" r="24" fill="#fef9c3" />
+
+                <!-- Nubes suaves -->
+                <g fill="#ffffff" opacity="0.75">
+                    <path d="M130,65 Q145,45 168,52 Q185,40 205,55 Q220,55 220,68 Z" />
+                    <path d="M360,82 Q378,62 400,69 Q422,55 445,72 Q462,72 462,86 Z" />
+                </g>
+
+                <!-- 2. ÁRBOL GRANDE DEL PARQUE (Derecha/Fondo) -->
+                <g id="park-tree">
+                    <!-- Tronco -->
+                    <path d="M445,285 Q455,200 442,130 L498,130 Q482,205 510,285 Z" fill="url(#trunkGrad)" />
+                    <!-- Textura sutil corteza -->
+                    <path d="M460,260 Q468,220 462,175" stroke="#4a3228" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4" />
+                    <path d="M482,270 Q475,230 480,190" stroke="#4a3228" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.4" />
+                    <!-- Copa frondosa -->
+                    <circle cx="430" cy="115" r="55" fill="#16a34a" />
+                    <circle cx="495" cy="95" r="68" fill="#15803d" />
+                    <circle cx="550" cy="130" r="52" fill="#16a34a" />
+                    <circle cx="465" cy="72" r="50" fill="#22c55e" />
+                    <circle cx="515" cy="110" r="45" fill="#4ade80" opacity="0.55" />
+                    <circle cx="410" cy="105" r="35" fill="#4ade80" opacity="0.45" />
+                </g>
+
+                <!-- Arbustos al fondo -->
+                <g fill="#16a34a" opacity="0.85">
+                    <circle cx="40" cy="260" r="38" />
+                    <circle cx="88" cy="268" r="30" />
+                    <circle cx="135" cy="272" r="24" />
+                    <circle cx="540" cy="268" r="34" />
+                </g>
+
+                <!-- 3. CÉSPED -->
+                <path d="M0,265 Q150,248 300,262 T600,255 L600,380 L0,380 Z" fill="url(#grassBack)" />
+                <path d="M0,285 Q180,275 360,290 T600,282 L600,380 L0,380 Z" fill="url(#grassFront)" />
+
+                <!-- Pequeñas flores en el césped -->
+                <g opacity="0.9">
+                    <circle cx="75" cy="315" r="4" fill="#fef08a" />
+                    <circle cx="95" cy="332" r="3.5" fill="#fbcfe8" />
+                    <circle cx="485" cy="325" r="4" fill="#fef08a" />
+                    <circle cx="520" cy="310" r="3.5" fill="#fbcfe8" />
+                    <circle cx="42" cy="295" r="3" fill="#ffffff" />
+                </g>
+
+                <!-- 4. HOJAS CAYENDO -->
+                <g id="falling-leaves" fill="#86efac">
+                    <ellipse class="falling-leaf" cx="420" cy="10" rx="6" ry="3" style="animation-duration: 7s; animation-delay: 0s;" />
+                    <ellipse class="falling-leaf" cx="260" cy="10" rx="5" ry="2.5" fill="#bbf7d0" style="animation-duration: 9s; animation-delay: 2s;" />
+                    <ellipse class="falling-leaf" cx="480" cy="10" rx="6" ry="3" fill="#4ade80" style="animation-duration: 8s; animation-delay: 4s;" />
+                    <ellipse class="falling-leaf" cx="150" cy="10" rx="4.5" ry="2.5" fill="#fef08a" style="animation-duration: 10s; animation-delay: 1s;" />
+                </g>
+
+                <!-- 5. SOMBRAS EN EL SUELO -->
+                <ellipse id="girl-shadow" class="anim-part" cx="238" cy="340" rx="42" ry="10" fill="#14532d" opacity="0.22" />
+                <ellipse id="boy-shadow" class="anim-part" cx="362" cy="340" rx="44" ry="10" fill="#14532d" opacity="0.22" />
+
+                <!-- =========================================================
+                     6. PERSONAJES
+                     ========================================================= -->
+                <g id="characters-wrapper">
+
+                    <!-- ==================== CHICA (Izquierda) ==================== -->
+                    <g id="girl-group" class="anim-part">
+                        <g id="girl-torso-group">
+                            <!-- Piernas / Jeans -->
+                            <rect x="214" y="275" width="20" height="58" rx="9" fill="#334155" />
+                            <rect x="242" y="275" width="20" height="58" rx="9" fill="#334155" />
+                            <!-- Zapatos -->
+                            <ellipse cx="223" cy="335" rx="13" ry="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                            <ellipse cx="253" cy="335" rx="13" ry="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+                            <!-- Brazo izquierdo (externo) -->
+                            <g id="girl-arm-left" class="anim-part">
+                                <rect x="190" y="206" width="18" height="56" rx="9" fill="#f6d1bd" stroke="#e4b79e" stroke-width="1" />
+                                <!-- Manga camiseta blanca -->
+                                <path d="M188,200 Q199,192 211,202 L209,224 L189,224 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+                            </g>
+
+                            <!-- Brazo derecho (interno, hacia el chico) -->
+                            <g id="girl-arm-right" class="anim-part">
+                                <rect x="266" y="206" width="18" height="56" rx="9" fill="#f6d1bd" stroke="#e4b79e" stroke-width="1" />
+                                <!-- Manga camiseta blanca -->
+                                <path d="M263,202 Q275,192 286,200 L285,224 L265,224 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+                            </g>
+
+                            <!-- Torso / Camiseta Blanca -->
+                            <path d="M206,202 Q238,195 270,202 L274,282 Q238,288 202,282 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
+                            <!-- Detalle cuello camiseta -->
+                            <path d="M224,200 Q238,214 252,200" fill="#f6d1bd" stroke="#e2e8f0" stroke-width="1.5" />
+
+                            <!-- Cuello -->
+                            <rect x="229" y="182" width="18" height="22" rx="6" fill="#f6d1bd" />
+
+                            <!-- Cabeza -->
+                            <g id="girl-head" class="anim-part">
+                                <!-- Cabello recogido atrás (moño/cola) -->
+                                <ellipse cx="195" cy="142" rx="16" ry="20" fill="#1e1b24" />
+                                <circle cx="204" cy="136" r="10" fill="#3f3f46" />
+                                <!-- Orejas -->
+                                <circle cx="198" cy="150" r="8.5" fill="#f6d1bd" stroke="#e4b79e" stroke-width="1" />
+                                <!-- Arete pequeño brillante -->
+                                <circle cx="196" cy="157" r="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8" />
+                                <circle cx="278" cy="150" r="8.5" fill="#f6d1bd" stroke="#e4b79e" stroke-width="1" />
+                                <circle cx="280" cy="157" r="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8" />
+
+                                <!-- Rostro -->
+                                <ellipse cx="238" cy="146" rx="39" ry="42" fill="#f6d1bd" />
+
+                                <!-- Cabello oscuro recogido hacia atrás -->
+                                <path d="M198,146 C198,108 216,96 238,96 C260,96 278,108 278,146 C272,126 258,116 238,114 C218,116 204,126 198,146 Z" fill="#1e1b24" />
+                                <!-- Mechones suaves del cabello recogido -->
+                                <path d="M210,112 Q232,102 256,110" stroke="#3f3f46" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6" />
+
+                                <!-- Cejas definidas -->
+                                <path d="M214,132 Q223,127 231,132" stroke="#1e1b24" stroke-width="2.4" fill="none" stroke-linecap="round" />
+                                <path d="M245,132 Q253,127 262,132" stroke="#1e1b24" stroke-width="2.4" fill="none" stroke-linecap="round" />
+
+                                <!-- Rubor / Sonrojo -->
+                                <g id="girl-blush" opacity="0.22" class="anim-fast">
+                                    <ellipse cx="215" cy="157" rx="11" ry="6.5" fill="url(#blushGrad)" />
+                                    <ellipse cx="261" cy="157" rx="11" ry="6.5" fill="url(#blushGrad)" />
+                                </g>
+
+                                <!-- OJOS: Abiertos con pestañas -->
+                                <g id="girl-eyes-open" class="expr active eye-blink">
+                                    <!-- Ojo izquierdo -->
+                                    <ellipse cx="223" cy="144" rx="5.5" ry="6" fill="#1e1b24" />
+                                    <circle cx="225" cy="142" r="2" fill="#ffffff" />
+                                    <path d="M216,141 Q223,136 230,141" stroke="#1e1b24" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                                    <path d="M217,140 L214,136" stroke="#1e1b24" stroke-width="1.6" stroke-linecap="round" />
+                                    <!-- Ojo derecho -->
+                                    <ellipse cx="253" cy="144" rx="5.5" ry="6" fill="#1e1b24" />
+                                    <circle cx="255" cy="142" r="2" fill="#ffffff" />
+                                    <path d="M246,141 Q253,136 260,141" stroke="#1e1b24" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                                    <path d="M259,140 L262,136" stroke="#1e1b24" stroke-width="1.6" stroke-linecap="round" />
+                                </g>
+
+                                <!-- OJOS: Cerrados felices (Besar / Abrazar / Reír) -->
+                                <g id="girl-eyes-happy" class="expr">
+                                    <path d="M216,146 Q223,137 230,146" stroke="#1e1b24" stroke-width="2.8" fill="none" stroke-linecap="round" />
+                                    <path d="M246,146 Q253,137 260,146" stroke="#1e1b24" stroke-width="2.8" fill="none" stroke-linecap="round" />
+                                </g>
+
+                                <!-- OJOS: Tímidos (Sonrojarse) -->
+                                <g id="girl-eyes-shy" class="expr">
+                                    <ellipse cx="220" cy="145" rx="5" ry="5.5" fill="#1e1b24" />
+                                    <circle cx="221.5" cy="143" r="1.8" fill="#ffffff" />
+                                    <ellipse cx="250" cy="145" rx="5" ry="5.5" fill="#1e1b24" />
+                                    <circle cx="251.5" cy="143" r="1.8" fill="#ffffff" />
+                                </g>
+
+                                <!-- BOCAS -->
+                                <!-- Sonrisa dulce -->
+                                <g id="girl-mouth-smile" class="expr active">
+                                    <path d="M229,165 Q238,174 247,165" stroke="#be123c" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                                </g>
+                                <!-- Risa abierta -->
+                                <g id="girl-mouth-laugh" class="expr">
+                                    <path d="M226,163 Q238,180 250,163 Z" fill="#be123c" />
+                                    <path d="M229,164 L247,164" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                                </g>
+                                <!-- Boquita tímida -->
+                                <g id="girl-mouth-shy" class="expr">
+                                    <path d="M233,167 Q238,163 243,167" stroke="#be123c" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+
+                    <!-- ==================== CHICO (Derecha) ==================== -->
+                    <g id="boy-group" class="anim-part">
+                        <g id="boy-torso-group">
+                            <!-- Piernas / Jeans oscuros -->
+                            <rect x="338" y="275" width="21" height="58" rx="9" fill="#1e293b" />
+                            <rect x="367" y="275" width="21" height="58" rx="9" fill="#1e293b" />
+                            <!-- Zapatos -->
+                            <ellipse cx="348" cy="335" rx="14" ry="6" fill="#18181b" />
+                            <ellipse cx="378" cy="335" rx="14" ry="6" fill="#18181b" />
+
+                            <!-- Brazo derecho (externo) -->
+                            <g id="boy-arm-right" class="anim-part">
+                                <rect x="394" y="204" width="19" height="58" rx="9" fill="#f3ccb8" stroke="#dfae95" stroke-width="1" />
+                                <!-- Manga camiseta negra -->
+                                <path d="M391,199 Q404,190 416,199 L415,224 L393,224 Z" fill="#18181b" />
+                            </g>
+
+                            <!-- Brazo izquierdo (interno, hacia la chica) -->
+                            <g id="boy-arm-left" class="anim-part">
+                                <rect x="313" y="204" width="19" height="58" rx="9" fill="#f3ccb8" stroke="#dfae95" stroke-width="1" />
+                                <!-- Manga camiseta negra -->
+                                <path d="M310,199 Q323,190 335,199 L334,224 L312,224 Z" fill="#18181b" />
+                            </g>
+
+                            <!-- Torso / Camiseta Negra Deportiva -->
+                            <path d="M328,198 Q363,192 398,198 L402,282 Q363,288 324,282 Z" fill="#18181b" />
+                            <!-- Cuello en V -->
+                            <path d="M348,197 L363,213 L378,197" fill="#f3ccb8" />
+
+                            <!-- Diseño deportivo blanco en el pecho (inspirado en la foto) -->
+                            <g transform="translate(363, 240)" fill="none" stroke="#ffffff">
+                                <!-- Rayas horizontales -->
+                                <line x1="-22" y1="8" x2="22" y2="8" stroke-width="2" stroke-linecap="round" />
+                                <line x1="-25" y1="13" x2="25" y2="13" stroke-width="2" stroke-linecap="round" />
+                                <line x1="-20" y1="18" x2="20" y2="18" stroke-width="1.8" stroke-linecap="round" />
+                                <!-- Emblema de tres hojas -->
+                                <path d="M0,3 C-5,-5 -4,-13 0,-17 C4,-13 5,-5 0,3 Z" fill="#ffffff" stroke="none" />
+                                <path d="M-2,4 C-11,1 -16,-5 -15,-10 C-9,-9 -4,-4 -2,4 Z" fill="#ffffff" stroke="none" />
+                                <path d="M2,4 C11,1 16,-5 15,-10 C9,-9 4,-4 2,4 Z" fill="#ffffff" stroke="none" />
+                            </g>
+
+                            <!-- Cuello -->
+                            <rect x="353" y="180" width="20" height="22" rx="6" fill="#f3ccb8" />
+
+                            <!-- Cabeza -->
+                            <g id="boy-head" class="anim-part">
+                                <!-- Orejas -->
+                                <circle cx="322" cy="148" r="8.5" fill="#f3ccb8" stroke="#dfae95" stroke-width="1" />
+                                <circle cx="404" cy="148" r="8.5" fill="#f3ccb8" stroke="#dfae95" stroke-width="1" />
+
+                                <!-- Visera oscura de la gorra puesta HACIA ATRÁS -->
+                                <path d="M396,125 Q424,132 426,144 Q422,150 398,142 Z" fill="#18181b" />
+
+                                <!-- Rostro -->
+                                <ellipse cx="363" cy="144" rx="40" ry="43" fill="#f3ccb8" />
+
+                                <!-- Cuerpo de la gorra (claro, tipo beige/gris) hacia atrás -->
+                                <path d="M320,130 C320,94 342,84 365,84 C390,84 408,96 408,132 C392,118 345,114 320,130 Z" fill="#d6d3d1" stroke="#a8a29e" stroke-width="1.5" />
+                                <!-- Correa trasera (snapback) visible al frente -->
+                                <rect x="336" y="109" width="28" height="7" rx="3" fill="#27272a" />
+
+                                <!-- Flequillo oscuro que asoma por debajo de la gorra -->
+                                <path d="M324,132 Q330,118 338,132 Q346,118 354,133 Q362,117 372,131 Q382,119 390,130 Q396,122 401,134 L401,122 Q363,108 324,122 Z" fill="#18181b" />
+
+                                <!-- Cejas -->
+                                <path d="M337,134 Q347,129 355,134" stroke="#18181b" stroke-width="2.6" fill="none" stroke-linecap="round" />
+                                <path d="M371,134 Q380,129 389,134" stroke="#18181b" stroke-width="2.6" fill="none" stroke-linecap="round" />
+
+                                <!-- Rubor / Sonrojo -->
+                                <g id="boy-blush" opacity="0.2" class="anim-fast">
+                                    <ellipse cx="340" cy="156" rx="11" ry="6.5" fill="url(#blushGrad)" />
+                                    <ellipse cx="386" cy="156" rx="11" ry="6.5" fill="url(#blushGrad)" />
+                                </g>
+
+                                <!-- OJOS: Abiertos -->
+                                <g id="boy-eyes-open" class="expr active eye-blink">
+                                    <ellipse cx="347" cy="145" rx="5.2" ry="5.5" fill="#18181b" />
+                                    <circle cx="349" cy="143" r="1.9" fill="#ffffff" />
+                                    <ellipse cx="379" cy="145" rx="5.2" ry="5.5" fill="#18181b" />
+                                    <circle cx="381" cy="143" r="1.9" fill="#ffffff" />
+                                </g>
+
+                                <!-- OJOS: Cerrados felices / Beso -->
+                                <g id="boy-eyes-happy" class="expr">
+                                    <path d="M340,147 Q347,139 354,147" stroke="#18181b" stroke-width="2.8" fill="none" stroke-linecap="round" />
+                                    <path d="M372,147 Q379,139 386,147" stroke="#18181b" stroke-width="2.8" fill="none" stroke-linecap="round" />
+                                </g>
+
+                                <!-- OJOS: Tímidos -->
+                                <g id="boy-eyes-shy" class="expr">
+                                    <ellipse cx="350" cy="146" rx="5" ry="5.2" fill="#18181b" />
+                                    <circle cx="351.5" cy="144" r="1.8" fill="#ffffff" />
+                                    <ellipse cx="382" cy="146" rx="5" ry="5.2" fill="#18181b" />
+                                    <circle cx="383.5" cy="144" r="1.8" fill="#ffffff" />
+                                </g>
+
+                                <!-- BOCAS -->
+                                <!-- Sonrisa relajada -->
+                                <g id="boy-mouth-smile" class="expr active">
+                                    <path d="M354,166 Q363,174 372,166" stroke="#7c2d12" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                                </g>
+                                <!-- Boca de beso (hacia la chica) -->
+                                <g id="boy-mouth-kiss" class="expr">
+                                    <path d="M346,164 Q341,161 346,167 Q341,170 347,172" stroke="#9f1239" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                                </g>
+                                <!-- Risa abierta -->
+                                <g id="boy-mouth-laugh" class="expr">
+                                    <path d="M351,164 Q363,181 375,164 Z" fill="#9f1239" />
+                                    <path d="M354,165 L372,165" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                                </g>
+                                <!-- Boca tímida -->
+                                <g id="boy-mouth-shy" class="expr">
+                                    <path d="M358,167 Q363,164 368,167" stroke="#7c2d12" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+
+                    <!-- Manos entrelazadas (solo visibles en 'Agarrarse de la mano') -->
+                    <g id="held-hands-group" opacity="0" class="anim-fast">
+                        <ellipse cx="300" cy="264" rx="14" ry="10" fill="#f5ceb9" stroke="#dfae95" stroke-width="1.5" />
+                        <path d="M294,262 Q300,268 306,262" stroke="#c08469" stroke-width="1.5" fill="none" stroke-linecap="round" />
+                    </g>
+                </g>
+
+                <!-- 7. EFECTOS ESPECIALES (Corazones, destellos, símbolos de rubor) -->
+                <g id="effects-hearts" opacity="0" class="anim-fast">
+                    <path class="fx-heart" d="M300,118 C300,112 292,110 290,116 C288,110 280,112 280,118 C280,126 290,132 290,132 C290,132 300,126 300,118 Z" fill="#ec4899" />
+                    <path class="fx-heart" d="M325,98 C325,93 319,92 317.5,96.5 C316,92 310,93 310,98 C310,104 317.5,109 317.5,109 C317.5,109 325,104 325,98 Z" fill="#f472b6" />
+                    <path class="fx-heart" d="M275,92 C275,87 269,86 267.5,90.5 C266,86 260,87 260,92 C260,98 267.5,103 267.5,103 C267.5,103 275,98 275,92 Z" fill="#fb7185" />
+                </g>
+
+                <g id="effects-sparkles" opacity="0" class="anim-fast" fill="#facc15">
+                    <path class="fx-spark" d="M200,110 L204,100 L208,110 L218,114 L208,118 L204,128 L200,118 L190,114 Z" />
+                    <path class="fx-spark" d="M405,105 L408,97 L411,105 L419,108 L411,111 L408,119 L405,111 L397,108 Z" />
+                    <path class="fx-spark" d="M300,72 L303,64 L306,72 L314,75 L306,78 L303,86 L300,78 L292,75 Z" />
+                </g>
+
+                <g id="effects-blush" opacity="0" class="anim-fast" stroke="#f472b6" stroke-width="2.2" fill="none" stroke-linecap="round">
+                    <path d="M188,125 L194,119 M192,131 L198,125" />
+                    <path d="M412,122 L406,116 M408,128 L402,122" />
+                </g>
+
+            </svg>
+        </div>
+
+        <!-- Panel de controles interactivos -->
+        <section class="p-4 sm:p-5 bg-slate-950/60 border-t border-white/10">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                <button type="button" data-action="kiss" class="action-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm">
+                    <span>💋</span> Besar
+                </button>
+                <button type="button" data-action="hug" class="action-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm">
+                    <span>🤗</span> Abrazar
+                </button>
+                <button type="button" data-action="hold" class="action-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm col-span-2 sm:col-span-2">
+                    <span>🤝</span> Agarrarse de la mano
+                </button>
+                <button type="button" data-action="blush" class="action-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm">
+                    <span>😳</span> Sonrojarse
+                </button>
+                <button type="button" data-action="laugh" class="action-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm">
+                    <span>😄</span> Reírse
+                </button>
+                <button type="button" data-action="jump" class="action-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm">
+                    <span>🤩</span> Saltar
+                </button>
+                <button type="button" data-action="idle" class="action-btn active flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 text-slate-100 font-medium text-sm">
+                    <span>😊</span> Normal
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Referencias a elementos del DOM
+        const svg = document.getElementById('scene-svg');
+        const buttons = document.querySelectorAll('.action-btn');
+
+        // Grupos de expresiones y efectos
+        const expressions = {
+            girlEyes: {
+                open: document.getElementById('girl-eyes-open'),
+                happy: document.getElementById('girl-eyes-happy'),
+                shy: document.getElementById('girl-eyes-shy')
+            },
+            girlMouth: {
+                smile: document.getElementById('girl-mouth-smile'),
+                laugh: document.getElementById('girl-mouth-laugh'),
+                shy: document.getElementById('girl-mouth-shy')
+            },
+            boyEyes: {
+                open: document.getElementById('boy-eyes-open'),
+                happy: document.getElementById('boy-eyes-happy'),
+                shy: document.getElementById('boy-eyes-shy')
+            },
+            boyMouth: {
+                smile: document.getElementById('boy-mouth-smile'),
+                kiss: document.getElementById('boy-mouth-kiss'),
+                laugh: document.getElementById('boy-mouth-laugh'),
+                shy: document.getElementById('boy-mouth-shy')
+            },
+            effects: {
+                hearts: document.getElementById('effects-hearts'),
+                sparkles: document.getElementById('effects-sparkles'),
+                blush: document.getElementById('effects-blush')
+            }
+        };
+
+        function setGroupActive(group, activeKey) {
+            Object.entries(group).forEach(([key, el]) => {
+                if (el) el.classList.toggle('active', key === activeKey);
+            });
+        }
+
+        function updateEffects(state) {
+            const hearts = document.querySelectorAll('.fx-heart');
+            const sparks = document.querySelectorAll('.fx-spark');
+
+            // Reset
+            expressions.effects.hearts.style.opacity = '0';
+            expressions.effects.sparkles.style.opacity = '0';
+            expressions.effects.blush.style.opacity = '0';
+            hearts.forEach(h => h.classList.remove('heart-active'));
+            sparks.forEach(s => s.classList.remove('sparkle-active'));
+
+            if (state === 'kiss' || state === 'hug') {
+                expressions.effects.hearts.style.opacity = '1';
+                hearts.forEach((h, i) => {
+                    h.style.animationDelay = `${i * 0.55}s`;
+                    h.classList.add('heart-active');
+                });
+            }
+            if (state === 'laugh' || state === 'jump' || state === 'hug') {
+                expressions.effects.sparkles.style.opacity = '1';
+                sparks.forEach((s, i) => {
+                    s.style.animationDelay = `${i * 0.35}s`;
+                    s.classList.add('sparkle-active');
+                });
+            }
+            if (state === 'blush') {
+                expressions.effects.blush.style.opacity = '1';
+            }
+        }
+
+        function setAction(action) {
+            // Actualizar clase principal en el SVG
+            svg.classList.remove('state-idle', 'state-kiss', 'state-hug', 'state-hold', 'state-blush', 'state-laugh', 'state-jump');
+            svg.classList.add(`state-${action}`);
+
+            // Actualizar botón activo
+            buttons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.action === action);
+            });
+
+            // Actualizar expresiones faciales según la acción
+            switch (action) {
+                case 'kiss':
+                    setGroupActive(expressions.girlEyes, 'happy');
+                    setGroupActive(expressions.girlMouth, 'smile');
+                    setGroupActive(expressions.boyEyes, 'happy');
+                    setGroupActive(expressions.boyMouth, 'kiss');
+                    break;
+                case 'hug':
+                    setGroupActive(expressions.girlEyes, 'happy');
+                    setGroupActive(expressions.girlMouth, 'smile');
+                    setGroupActive(expressions.boyEyes, 'happy');
+                    setGroupActive(expressions.boyMouth, 'smile');
+                    break;
+                case 'hold':
+                    setGroupActive(expressions.girlEyes, 'open');
+                    setGroupActive(expressions.girlMouth, 'smile');
+                    setGroupActive(expressions.boyEyes, 'open');
+                    setGroupActive(expressions.boyMouth, 'smile');
+                    break;
+                case 'blush':
+                    setGroupActive(expressions.girlEyes, 'shy');
+                    setGroupActive(expressions.girlMouth, 'shy');
+                    setGroupActive(expressions.boyEyes, 'shy');
+                    setGroupActive(expressions.boyMouth, 'shy');
+                    break;
+                case 'laugh':
+                    setGroupActive(expressions.girlEyes, 'happy');
+                    setGroupActive(expressions.girlMouth, 'laugh');
+                    setGroupActive(expressions.boyEyes, 'happy');
+                    setGroupActive(expressions.boyMouth, 'laugh');
+                    break;
+                case 'jump':
+                    setGroupActive(expressions.girlEyes, 'happy');
+                    setGroupActive(expressions.girlMouth, 'laugh');
+                    setGroupActive(expressions.boyEyes, 'happy');
+                    setGroupActive(expressions.boyMouth, 'laugh');
+                    break;
+                default: // idle
+                    setGroupActive(expressions.girlEyes, 'open');
+                    setGroupActive(expressions.girlMouth, 'smile');
+                    setGroupActive(expressions.boyEyes, 'open');
+                    setGroupActive(expressions.boyMouth, 'smile');
+                    break;
+            }
+
+            updateEffects(action);
+        }
+
+        // Eventos para los botones de acción
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setAction(btn.dataset.action);
+            });
+        });
+    </script>
+</body>
+</html>
