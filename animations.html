@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flores de letras</title>
+<meta name="description" content="Ramos y corazones hechos de letras. Elige el tuyo.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--c:#e8607c;--ink:#f6eee8;--dim:#a2948f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#050304;color:var(--ink);font-family:"DM Mono",ui-monospace,monospace;overflow:hidden;
+ display:grid;grid-template:"head" auto "stage" minmax(0,1fr) "strip" auto/100%;height:100dvh}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+ background:radial-gradient(42% 45% at 50% 46%,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%);transition:background .6s}
+header{grid-area:head;text-align:center;padding:max(14px,env(safe-area-inset-top)) 16px 4px}
+#para{font-size:12px;color:var(--c);min-height:0}
+h1{font:italic 300 clamp(24px,4.2vh,40px)/1.15 Fraunces,Georgia,serif}
+#num{font-size:11px;color:var(--dim);letter-spacing:.12em}
+main{grid-area:stage;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:6px 0}
+#marco{position:relative;cursor:pointer;touch-action:pan-y}
+canvas,#plano{display:block;width:100%;height:100%;border-radius:14px}
+#marco{box-shadow:0 0 0 1px #ffffff14,0 30px 90px -30px var(--c);border-radius:14px}
+button,a.btn{font:inherit;color:var(--ink);background:#ffffff0d;border:1px solid #ffffff1f;border-radius:99px;cursor:pointer;text-decoration:none;
+ display:grid;place-items:center;width:44px;height:44px;font-size:18px;backdrop-filter:blur(8px)}
+button:hover,a.btn:hover{border-color:var(--c);background:#ffffff1a}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.flecha{position:absolute;top:50%;translate:0 -50%;z-index:2}
+#ant{left:max(10px,calc(50% - 46vh))}#sig{right:max(10px,calc(50% - 46vh))}
+#tools{position:absolute;right:12px;bottom:10px;display:flex;gap:8px;z-index:2}
+nav{grid-area:strip;display:flex;gap:10px;overflow-x:auto;padding:10px 16px max(14px,env(safe-area-inset-bottom));scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
+nav button{flex:0 0 auto;width:auto;height:clamp(76px,13vh,124px);aspect-ratio:9/16;border-radius:10px;overflow:hidden;padding:0;opacity:.55;transition:opacity .2s,translate .2s}
+nav button:first-child{margin-left:auto}nav button:last-child{margin-right:auto}
+nav img{width:100%;height:100%;object-fit:cover;display:block}
+nav button:hover{opacity:.9;translate:0 -3px}
+nav button[aria-current=true]{opacity:1;border:2px solid var(--c)}
+@media(max-width:700px){
+ .flecha{width:36px;height:36px}#ant{left:4px}#sig{right:4px}
+ #tools{flex-direction:column;right:4px}#tools .btn,#tools button{width:36px;height:36px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><p id="para" hidden></p><h1 id="nombre">Ramo de tulipanes</h1><p id="num"></p></header>
+<main>
+ <button class="flecha" id="ant" aria-label="Anterior">‹</button>
+ <div id="marco"><canvas id="c" role="img"></canvas></div>
+ <button class="flecha" id="sig" aria-label="Siguiente">›</button>
+ <div id="tools">
+  <button id="rep" title="Volver a florecer" aria-label="Volver a florecer">↻</button>
+  <button id="pausa" title="Pausar" aria-label="Pausar animación">❚❚</button>
+  <button id="share" title="Copiar enlace" aria-label="Copiar enlace">🔗</button>
+  <a class="btn" id="bajar" download title="Descargar imagen" aria-label="Descargar imagen">↓</a>
+ </div>
+</main>
+<nav id="tira" aria-label="Elegir animación"></nav>
+<script>
+// id del archivo, nombre, color de acento. La primera es la predeterminada.
+const PIEZAS=[
+["tulip_bouquet","Ramo de tulipanes","#e8607c"],
+["opal_tulips","Tulipanes ópalo","#9db4f0"],
+["starlit_roses","Rosas bajo las estrellas","#f0a58c"],
+["peony_bouquet","Ramo de peonías","#ee8792"],
+["luminous_peonies","Peonías luminosas","#ff6fae"],
+["sunflower_bouquet","Ramo de girasoles","#f2b01e"],
+["daisy_bouquet","Ramo de margaritas","#f5b75c"],
+["lily_bouquet","Ramo de lirios","#e45c9c"],
+["glowing_lilies","Lirios que brillan","#d977c0"],
+["lily_of_the_valley","Lirio de los valles","#e9c46a"],
+["lavender_bouquet","Ramo de lavanda","#8a6cf0"],
+["moonlit_sakura","Sakura a la luz de la luna","#d99bb5"],
+["butterfly_blossoms","Flores y mariposas","#dfb184"],
+["kokina_bouquet","Ramo de kokina","#d9434a"],
+["ribbon_heart","Corazón de listones","#ec2f8c"],
+["love_heart","Corazón de “te amo”","#f07cc8"]];
+const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
+const marco=$("marco"), tira=$("tira");
+let canvas=$("c"), actual=-1, inicio=0, t=0, previo=0, pedido=0;
+let pausado=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mouse={x:.5,y:.5,f:0,meta:0};
+
+const gl=canvas.getContext("webgl",{antialias:false});
+let U={}, plano=null;
+function sinGL(){ if(plano)return; plano=new Image(); plano.id="plano"; canvas.replaceWith(plano); $("rep").hidden=$("pausa").hidden=true; }
+function prepara(){
+ const vs="attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x+1.,1.-p.y)*.5;gl_Position=vec4(p,0,1);}";
+ const fs=`precision mediump float;varying vec2 v;uniform sampler2D img;uniform float t,r;uniform vec3 m,c;
+ float h(vec2 p){p=fract(p*vec2(.1031,.1137));p+=dot(p,p.yx+19.19);return fract((p.x+p.y)*p.x);}
+ void main(){
+  vec2 u=v;
+  float alto=pow(clamp((.86-u.y)/.86,0.,1.),1.4);                 // lo de arriba se mece más
+  u.x+=sin(t*1.15+u.y*3.2)*.0085*alto+(m.x-.5)*.022*alto*m.z;
+  u.y+=sin(t*.8+v.x*4.)*.0035*alto;
+  u=(u-vec2(.5,.8))*(1.-.006*(1.+sin(t*.9))*step(v.y,.86))+vec2(.5,.8);
+  vec3 col=texture2D(img,u).rgb;
+  float luz=dot(col,vec3(.3,.59,.11));
+  vec2 celda=floor(v*vec2(120.,213.));
+  // florecer: las letras brotan desde el moño hacia afuera
+  float d=length((v-vec2(.5,.72))*vec2(1.,1.5))*.8+h(celda)*.22;
+  float ver=smoothstep(d,d+.06,r), borde=ver*(1.-smoothstep(d+.02,d+.2,r));
+  col=col*ver+borde*luz*(c+.4)*1.6;
+  float banda=pow(max(0.,sin((v.x+v.y*.6)*4.-t*1.3)),24.);
+  col+=col*banda*.38;
+  col+=c*luz*.6*m.z*smoothstep(.22,0.,length((v-m.xy)*vec2(1.,1.78)));
+  // polvo de luz que sube
+  for(int i=0;i<2;i++){
+   float k=float(i);
+   vec2 g=v*vec2(9.,16.)*(1.+k*.6);g.y+=t*(.22+.14*k);g.x+=sin(t*.4+g.y)*.2;
+   vec2 id=floor(g),f=fract(g)-.5;float a=h(id+k*37.);
+   f-=(vec2(h(id+3.1),h(id+7.7))-.5)*.6;
+   float brillo=step(.86,a)*pow(.5+.5*sin(t*2.+a*60.),3.);
+   col+=mix(c,vec3(1.),.55)*brillo*(smoothstep(.09,0.,length(f))+.5*smoothstep(.02,0.,min(abs(f.x),abs(f.y)))*smoothstep(.22,0.,length(f)))*ver;
+  }
+  gl_FragColor=vec4(col,1.);
+ }`;
+ const sh=(tipo,src)=>{const s=gl.createShader(tipo);gl.shaderSource(s,src);gl.compileShader(s);return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;
+ gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+ for(const n of["t","r","m","c"])U[n]=gl.getUniformLocation(pr,n);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+ for(const [k,val] of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,val);
+ return true;
+}
+const hayGL=!!gl&&prepara(); if(!hayGL)sinGL();
+
+function ajusta(){
+ const m=marco.parentElement, chico=innerWidth<=700;
+ const w=Math.min(m.clientWidth-(chico?88:150),(m.clientHeight-12)*9/16);
+ marco.style.width=w+"px"; marco.style.height=w*16/9+"px";
+ const esc=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(Math.min(1080,w*esc)); canvas.height=Math.round(canvas.width*16/9);
+}
+function cuadro(ahora){
+ requestAnimationFrame(cuadro);
+ const dt=Math.min(.05,(ahora-previo)/1000); previo=ahora;
+ if(!hayGL||!inicio)return;
+ if(!pausado){t+=dt;inicio+=dt;}
+ mouse.f+=(mouse.meta-mouse.f)*.08;
+ gl.viewport(0,0,canvas.width,canvas.height);
+ gl.uniform1f(U.t,t); gl.uniform1f(U.r,pausado?3:(inicio-1)*.55);
+ gl.uniform3f(U.m,mouse.x,mouse.y,mouse.f);
+ const c=PIEZAS[actual][2];
+ gl.uniform3f(U.c,...[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255));
+ gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function elige(i,escribe=true){
+ i=(i+PIEZAS.length)%PIEZAS.length;
+ const [id,nombre,color]=PIEZAS[i], url=`img/${id}.webp`, turno=++pedido;
+ actual=i;
+ document.documentElement.style.setProperty("--c",color);
+ $("nombre").textContent=nombre; $("num").textContent=`${i+1} / ${PIEZAS.length}`;
+ canvas.setAttribute("aria-label",nombre+" hecho de letras");
+ document.title=nombre+" · Flores de letras";
+ $("bajar").href=url; $("bajar").download=id+".webp";
+ [...tira.children].forEach((b,j)=>b.setAttribute("aria-current",j===i));
+ const b=tira.children[i];
+ tira.scrollTo({left:b.offsetLeft-(tira.clientWidth-b.offsetWidth)/2,behavior:"smooth"});
+ if(escribe)history.replaceState(null,"",i?"#"+id:location.pathname+location.search);
+ const im=new Image();
+ im.onload=()=>{ if(turno!==pedido)return;
+  if(!hayGL){plano.src=url;plano.alt=nombre;return}
+  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);inicio=1;}
+  catch(e){sinGL();plano.src=url;}   // p. ej. al abrir el archivo sin servidor
+ };
+ im.src=url;
+}
+PIEZAS.forEach(([id,nombre],i)=>{
+ const b=document.createElement("button");b.title=nombre;b.setAttribute("aria-label",nombre);
+ b.innerHTML=`<img src="mini/${id}.webp" alt="" loading="lazy">`;b.onclick=()=>elige(i);tira.append(b);
+});
+// ?para=Nombre muestra una dedicatoria
+if(q.get("para")){$("para").textContent="Para "+q.get("para").slice(0,40);$("para").hidden=false;}
+$("ant").onclick=()=>elige(actual-1); $("sig").onclick=()=>elige(actual+1);
+$("rep").onclick=()=>{inicio=1;if(pausado)$("pausa").click()};
+function boton(){$("pausa").textContent=pausado?"▶":"❚❚";$("pausa").setAttribute("aria-label",pausado?"Reanudar animación":"Pausar animación")}
+$("pausa").onclick=()=>{pausado=!pausado;boton()}; boton();
+$("share").onclick=async()=>{const b=$("share");
+ try{await navigator.clipboard.writeText(location.href);b.textContent="✓"}catch(e){prompt("Copia el enlace:",location.href)}
+ setTimeout(()=>b.textContent="🔗",1400)};
+addEventListener("keydown",e=>{if(e.key==="ArrowLeft")elige(actual-1);if(e.key==="ArrowRight")elige(actual+1)});
+let x0=null;
+marco.addEventListener("pointerdown",e=>x0=e.clientX);
+marco.addEventListener("pointerup",e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;
+ if(Math.abs(d)>40)elige(actual+(d<0?1:-1));else inicio=1;});
+marco.addEventListener("pointermove",e=>{const r=marco.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width;mouse.y=(e.clientY-r.top)/r.height;mouse.meta=1});
+marco.addEventListener("pointerleave",()=>mouse.meta=0);
+const delHash=()=>Math.max(0,PIEZAS.findIndex(p=>p[0]===location.hash.slice(1)));
+addEventListener("hashchange",()=>elige(delHash(),false));
+new ResizeObserver(ajusta).observe(marco.parentElement);
+ajusta(); elige(delHash(),false); requestAnimationFrame(cuadro);
+</script>
+</body>
+</html>
